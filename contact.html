@@ -55,6 +55,35 @@ button,a{transition:background-color .2s ease,color .2s ease,border-color .2s ea
   section > header + div{padding-top:230px !important}
   section[aria-label] > div{padding-top:32px !important;padding-bottom:32px !important}
 }
+
+/* Effects */
+.ax-progress{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#B9D38A,#DFE9CC);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.ax-glassnav{position:fixed;top:12px;left:50%;width:min(1220px,calc(100% - 24px));transform:translate(-50%,-160%);display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;padding:6px 8px 6px 22px;border-radius:999px;background:rgba(17,17,17,.8);backdrop-filter:blur(18px) saturate(160%);font-family:'DM Sans',system-ui,sans-serif;-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(0,0,0,.22);z-index:55;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ax-glassnav.is-on{transform:translate(-50%,0)}
+.ax-glassnav nav{gap:24px !important;flex-wrap:nowrap !important}
+.ax-glassnav > a:last-child{background:#DFE9CC;color:#111111 !important;border-color:#DFE9CC !important;font-weight:700 !important}
+[data-fx]{transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--fx-delay,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--fx-delay,0ms)}
+[data-fx=out]{opacity:0;transform:translateY(22px)}
+[data-fx=in]{opacity:1;transform:none}
+section img[fetchpriority]{transform:translate3d(0,calc(var(--sy,0) * .28px),0) scale(1.08);will-change:transform}
+.ax-float{animation:ax-bob 7s ease-in-out infinite}
+.ax-float-r{animation-delay:-3.5s}
+@keyframes ax-bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.ax-ev{opacity:0;animation:ax-ev 7.5s ease infinite}
+@keyframes ax-ev{0%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
+.ax-bar{transform-origin:0 50%;animation:ax-fill 3.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes ax-fill{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
+.ax-glow{animation:ax-drift 16s ease-in-out infinite alternate}
+@keyframes ax-drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-60px,40px) scale(1.15)}}
+[data-spot]{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+[data-spot]::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 60%);z-index:0}
+[data-spot=light]::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(185,211,138,.18),transparent 60%)}
+[data-spot]:hover::before{opacity:1}
+[data-spot] > *{position:relative;z-index:1}
+[data-spot=dark]:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(17,17,17,.14)}
+[role=tab]:hover,button:hover{filter:brightness(1.04)}
+@media (max-width:1180px){.ax-float{display:none !important}.ax-glassnav nav{display:none !important}}
+@media (prefers-reduced-motion: reduce){.ax-float,.ax-ev,.ax-bar,.ax-glow{animation:none !important;opacity:1 !important}section img[fetchpriority]{transform:none !important}[data-fx]{opacity:1 !important;transform:none !important}.ax-glassnav{transition:none}}
 </style>
 </head>
 <body>
@@ -135,6 +164,7 @@ button,a{transition:background-color .2s ease,color .2s ease,border-color .2s ea
 </div>
 </template>
 <script src="axtion.js"></script>
+<script src="fx.js" defer></script>
 <script>
 class Component extends DCLogic {
   renderVals() {
