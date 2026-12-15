@@ -61,6 +61,65 @@
     card.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true });
 
+
+  /* Count-up: numbers count from zero to their value when they scroll into view */
+  var NUM = /^(\$)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(\s?(?:%|h|hrs|hours|sec|min|x|\+))?$/;
+  var countIO = null;
+  function fmt(v, decimals, commas) {
+    var t = v.toFixed(decimals);
+    if (commas) { var p = t.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); t = p.join('.'); }
+    return t;
+  }
+  function runCount(el) {
+    var node = el.firstChild; if (!node || node.nodeType !== 3) return;
+    var text = node.nodeValue.trim(); var m = text.match(NUM); if (!m) return;
+    var target = parseFloat((m[2] + (m[3] || '')).replace(/,/g, ''));
+    var decimals = m[3] ? m[3].length - 1 : 0, commas = m[2].indexOf(',') > -1 || target >= 10000;
+    var pre = m[1] || '', post = m[4] || '';
+    var start = null, dur = Math.min(1600, 700 + Math.log10(target + 1) * 260), last = null;
+    function frame(t) {
+      if (last !== null && node.nodeValue !== last) return; /* the page changed it: stop */
+      if (start === null) start = t;
+      var k = Math.min(1, (t - start) / dur); var e = 1 - Math.pow(1 - k, 3);
+      last = pre + fmt(target * e, decimals, commas) + post;
+      node.nodeValue = last;
+      if (k < 1) requestAnimationFrame(frame); else node.nodeValue = text;
+    }
+    requestAnimationFrame(frame);
+  }
+  function markCounts() {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    if (!countIO) countIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { countIO.unobserve(e.target); runCount(e.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('#page *, .ax-float *').forEach(function (el) {
+      if (el.__axc || el.children.length || el.closest('header,footer,nav,option,select,label,button')) return;
+      var t = (el.textContent || '').trim(); var m = t.match(NUM);
+      if (!m || (!m[1] && !m[4] && +m[2] < 10) || /^0\d/.test(m[2]) || (!m[1] && /^(19|20)\d\d$/.test(t)) || parseFloat(m[2].replace(/,/g, '')) === 0) return;
+      el.__axc = true; countIO.observe(el);
+    });
+  }
+
+  /* Spotlight and lift on cards across every page */
+  function markCards() {
+    document.querySelectorAll('#page section div[style]').forEach(function (el) {
+      if (el.hasAttribute('data-spot') || el.closest('[data-spot]') || el.querySelector('[data-spot]')) return;
+      var st = el.getAttribute('style') || '';
+      var r = /border-radius:\s*(\d+)px/.exec(st);
+      if (!r || +r[1] < 16 || !/padding:\s*\d{2}px/.test(st) || /position:\s*absolute/.test(st)) return;
+      if (el.getBoundingClientRect().width < 220) return;
+      var dark = /background:\s*(#111111|#1B1C1E|rgba\(255,255,255,0\.0)/.test(st);
+      el.setAttribute('data-spot', dark ? 'light' : 'dark');
+    });
+  }
+
+  /* Back-to-top glass button */
+  var topBtn = document.createElement('button');
+  topBtn.type = 'button'; topBtn.className = 'ax-top'; topBtn.setAttribute('aria-label', 'Back to top');
+  topBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  document.body.appendChild(topBtn);
+
   var ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -73,11 +132,14 @@
       root.style.setProperty('--sy', y);
       buildGlassNav();
       if (glass) glass.classList.toggle('is-on', y > 520);
+      topBtn.classList.toggle('is-on', y > 900);
     });
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
-  window.addEventListener('load', function () { markReveals(); onScroll(); });
-  setTimeout(function () { markReveals(); onScroll(); }, 60);
+  function init() { markCards(); markReveals(); markCounts(); onScroll(); }
+  window.addEventListener('load', init);
+  setTimeout(init, 60);
+  document.addEventListener('click', function () { setTimeout(function () { markCards(); markCounts(); }, 50); });
 })();

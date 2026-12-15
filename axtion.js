@@ -89,7 +89,7 @@
     var i, a;
     for (i = cur.attributes.length - 1; i >= 0; i--) {
       a = cur.attributes[i].name;
-      if (a === 'data-fx') continue; /* kept for scroll effects */
+      if (a === 'data-fx' || a === 'data-spot' || (cur === root && a === 'id')) continue; /* kept for scroll effects */
       if (!next.hasAttribute(a)) cur.removeAttribute(a);
     }
     for (i = 0; i < next.attributes.length; i++) {

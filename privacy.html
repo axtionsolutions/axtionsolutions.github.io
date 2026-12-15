@@ -75,14 +75,27 @@ section img[fetchpriority]{transform:translate3d(0,calc(var(--sy,0) * .28px),0) 
 @keyframes ax-fill{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
 .ax-glow{animation:ax-drift 16s ease-in-out infinite alternate}
 @keyframes ax-drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-60px,40px) scale(1.15)}}
-[data-spot]{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+[data-spot]{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
 [data-spot]::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 60%);z-index:0}
 [data-spot=light]::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(185,211,138,.18),transparent 60%)}
 [data-spot]:hover::before{opacity:1}
 [data-spot] > *{position:relative;z-index:1}
 [data-spot=dark]:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(17,17,17,.14)}
 [role=tab]:hover,button:hover{filter:brightness(1.04)}
-@media (max-width:1180px){.ax-float{display:none !important}.ax-glassnav nav{display:none !important}}
+
+.ax-top{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#FFFFFF;background:rgba(17,17,17,.72);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px rgba(0,0,0,.2);z-index:55;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.ax-top.is-on{opacity:1;transform:none;pointer-events:auto}
+.ax-top:hover{background:#111111}
+header nav a{position:relative}
+header nav a::after,.ax-glassnav nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+header nav a:hover::after,.ax-glassnav nav a:hover::after{transform:scaleX(1)}
+.ax-glassnav nav a{position:relative}
+[data-spot=dark]:not(:has(>[data-spot])):hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(17,17,17,.10)}
+.ax-grid{animation:ax-grid 24s linear infinite}
+@keyframes ax-grid{from{background-position:0 0}to{background-position:56px 56px}}
+@media (prefers-reduced-motion: reduce){.ax-top{transition:none}.ax-grid{animation:none}}
+@media (max-width:1360px){.ax-float{display:none !important}}
+@media (max-width:1180px){.ax-glassnav nav{display:none !important}}
 @media (prefers-reduced-motion: reduce){.ax-float,.ax-ev,.ax-bar,.ax-glow{animation:none !important;opacity:1 !important}section img[fetchpriority]{transform:none !important}[data-fx]{opacity:1 !important;transform:none !important}.ax-glassnav{transition:none}}
 </style>
 </head>
@@ -107,8 +120,11 @@ section img[fetchpriority]{transform:translate3d(0,calc(var(--sy,0) * .28px),0) 
 <a href="https://calendly.com/info-axtionsolutions/30min" target="_blank" rel="noopener" style="border: 1px solid #FFFFFF66; color: #FFFFFF; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 500">Book a consultation ↗</a>
 </div>
 </header>
-<section style="background: #EEF2E6; color: #111111; border-bottom: 1px solid #DDE5CF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 96px; text-align: center">
+<section style="position: relative; overflow: hidden; background: #EEF2E6; color: #111111; border-bottom: 1px solid #DDE5CF">
+<div aria-hidden="true" class="ax-glow" style="position: absolute; width: 560px; height: 560px; left: -140px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(185,211,138,0.55), rgba(185,211,138,0) 65%)"></div>
+<div aria-hidden="true" class="ax-glow" style="position: absolute; width: 520px; height: 520px; right: -120px; bottom: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.9), rgba(255,255,255,0) 65%); animation-delay: -8s"></div>
+<div aria-hidden="true" class="ax-grid" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%)"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 32px 96px; text-align: center">
 <p style="margin: 0 0 18px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 1.7px; text-transform: uppercase; color: #5B6B40">Privacy Policy</p>
 <h1 id="main-content" tabindex="-1" style="margin: 0; font-size: 72px; line-height: 0.92; letter-spacing: -2.6px; max-width: 980px; margin: 0 auto; color: #000000">Your information, handled with care</h1>
 <p style="margin: 28px auto 0; font-size: 18px; line-height: 1.7; color: #4A4F45; max-width: 640px">Last updated 15 December 2026. How Axtion collects, uses and protects personal information.</p>
