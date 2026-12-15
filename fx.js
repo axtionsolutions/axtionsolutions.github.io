@@ -120,6 +120,35 @@
   topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
   document.body.appendChild(topBtn);
 
+
+  /* Hero glass cards: on narrower screens, sit the right card in the space under the menu
+     and the left card in the space under the buttons (diagonal), making room if needed. */
+  var floatCss = document.createElement('style'); document.head.appendChild(floatCss);
+  function placeFloats() {
+    var fl = document.querySelector('.ax-float-l'), fr = document.querySelector('.ax-float-r');
+    floatCss.textContent = '';
+    if (!fl || !fr || window.innerWidth > 1240) return;
+    var hero = fl.parentElement, body = hero.querySelector('.ax-hero-body'), hdr = hero.querySelector('header');
+    var eyebrow = body && body.firstElementChild, cta = hero.querySelector('.ax-hero-cta'), build = hero.querySelector('.ax-hero-build');
+    if (!body || !hdr || !eyebrow || !cta || !build) return;
+    var vw = window.innerWidth, pad = 18, bob = 14;
+    var sR = Math.max(0.6, Math.min(1, (vw * 0.5) / fr.offsetWidth)), sL = Math.max(0.6, Math.min(1, (vw * 0.62) / fl.offsetWidth));
+    var hR = fr.offsetHeight * sR, hL = fl.offsetHeight * sL;
+    var bt = parseFloat(getComputedStyle(body).paddingTop), bb = parseFloat(getComputedStyle(body).paddingBottom);
+    var top0 = hdr.getBoundingClientRect().bottom, top1 = eyebrow.getBoundingClientRect().top;
+    var bot0 = cta.getBoundingClientRect().bottom, bot1 = build.getBoundingClientRect().top;
+    var needTop = Math.max(0, hR + 2 * pad + bob - (top1 - top0)), needBot = Math.max(0, hL + 2 * pad + bob - (bot1 - bot0));
+    var css = '.ax-hero-body{padding-top:' + (bt + needTop) + 'px !important;padding-bottom:' + (bb + needBot) + 'px !important}.ax-hero{min-height:' + Math.ceil(hero.offsetHeight + needTop + needBot) + 'px !important}';
+    floatCss.textContent = css;
+    var hTop = hero.getBoundingClientRect().top;
+    top0 = hdr.getBoundingClientRect().bottom - hTop; top1 = eyebrow.getBoundingClientRect().top - hTop;
+    bot0 = cta.getBoundingClientRect().bottom - hTop; bot1 = build.getBoundingClientRect().top - hTop;
+    var rTop = top0 + bob + Math.max(pad, (top1 - top0 - bob - hR) / 2), lTop = bot0 + bob + Math.max(pad, (bot1 - bot0 - bob - hL) / 2);
+    floatCss.textContent = css + '.ax-float-r{top:' + Math.round(rTop) + 'px !important;scale:' + sR.toFixed(3) + '}.ax-float-l{top:' + Math.round(lTop) + 'px !important;scale:' + sL.toFixed(3) + '}';
+  }
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(placeFloats, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeFloats);
+
   var ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -138,7 +167,7 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
-  function init() { markCards(); markReveals(); markCounts(); onScroll(); }
+  function init() { placeFloats(); markCards(); markReveals(); markCounts(); onScroll(); }
   window.addEventListener('load', init);
   setTimeout(init, 60);
   document.addEventListener('click', function () { setTimeout(function () { markCards(); markCounts(); }, 50); });
