@@ -18,14 +18,21 @@ h1,h2,h3{font-family:'Crimson Text',Georgia,serif;font-weight:400;color:#000000}
 input[type=range]{width:100%;accent-color:#111111;height:28px}
 .ax-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .ax-track{display:flex;width:max-content;animation:ax-scroll 45s linear infinite}
-.ax-marquee:hover .ax-track{animation-play-state:paused}
+.ax-marquee:hover .ax-track,.ax-marquee:focus-within .ax-track{animation-play-state:paused}
 @keyframes ax-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.ax-track{animation:none}}
 
 html{scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
 img{max-width:100%}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #111111;outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #6B8F2F;outline-offset:3px;border-radius:6px}
+.ax-skip{position:absolute;left:12px;top:-60px;z-index:100;background:#111111;color:#FFFFFF;padding:12px 18px;border-radius:10px;font:600 15px 'DM Sans',sans-serif;text-decoration:none}
+.ax-skip:focus{top:12px}
+header a,footer a{display:inline-flex;align-items:center;min-height:44px}
+button,[role=tab]{min-height:44px}
+a,button,[role=tab],input[type=range]{cursor:pointer}
+button,a{transition:background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
 @media (max-width: 900px){
   h1{font-size:56px !important;letter-spacing:-1.6px !important;line-height:0.98 !important}
   h2{font-size:38px !important;letter-spacing:-1px !important}
@@ -46,10 +53,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   section > div, section, footer > div{padding-left:20px !important;padding-right:20px !important}
   section, section > div{padding-top:64px !important;padding-bottom:64px !important}
   section > header + div{padding-top:230px !important}
+  section[aria-label] > div{padding-top:32px !important;padding-bottom:32px !important}
 }
 </style>
 </head>
 <body>
+<a class="ax-skip" href="#main-content">Skip to main content</a>
 <div id="page"></div>
 <template id="page-template">
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1C1A16; background: #FFFFFF; min-width: 0">
@@ -72,7 +81,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <section style="background: #EEF2E6; color: #111111; border-bottom: 1px solid #DDE5CF">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 96px; text-align: center">
 <p style="margin: 0 0 18px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 1.7px; text-transform: uppercase; color: #5B6B40">Privacy Policy</p>
-<h1 style="margin: 0; font-size: 72px; line-height: 0.92; letter-spacing: -2.6px; max-width: 980px; margin: 0 auto; color: #000000">Your information, handled with care</h1>
+<h1 id="main-content" tabindex="-1" style="margin: 0; font-size: 72px; line-height: 0.92; letter-spacing: -2.6px; max-width: 980px; margin: 0 auto; color: #000000">Your information, handled with care</h1>
 <p style="margin: 28px auto 0; font-size: 18px; line-height: 1.7; color: #4A4F45; max-width: 640px">Last updated 15 December 2026. How Axtion collects, uses and protects personal information.</p>
 </div>
 </section>
