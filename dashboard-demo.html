@@ -359,7 +359,7 @@ function answer(qRaw){
   let by=null;
   if(/\b(day of (the )?week|weekday|which day|busiest day|quietest day)\b/.test(q))by='_dow';
   else if(/\b(hour|time of day|busiest time|peak time|what time)\b/.test(q))by='_hour';
-  else{by=D.cats.find(c=>{const s=stem(c);return q.includes(' '+s+' ')||q.includes(' '+s+'s ')||q.includes(' '+c.toLowerCase()+' ')})||null;
+  else{by=D.cats.filter(c=>{const s=stem(c);return q.includes(' '+s+' ')||q.includes(' '+s+'s ')||q.includes(' '+c.toLowerCase()+' ')}).sort((x,y)=>y.length-x.length)[0]||null;
     if(!by&&/\bwho\b/.test(q))by=D.cats.find(c=>/barber|practitioner|tech|staff|employee|rep|agent/i.test(c))||null}
   const topQ=/\b(top|best|most|highest|biggest|busiest|leading|which|who|worst|least|lowest|quietest|slowest|fewest)\b/.test(q);
   if(by&&!topQ&&filters.some(f=>f[0]===by))by=null;
