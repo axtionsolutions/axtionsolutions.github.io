@@ -83,7 +83,7 @@ section img[fetchpriority]{transform:translate3d(0,calc(var(--sy,0) * .28px),0) 
 [data-spot=dark]:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(17,17,17,.14)}
 [role=tab]:hover,button:hover{filter:brightness(1.04)}
 
-.ax-top{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#FFFFFF;background:rgba(17,17,17,.72);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px rgba(0,0,0,.2);z-index:55;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.ax-top{position:fixed;right:24px;bottom:100px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#FFFFFF;background:rgba(17,17,17,.72);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px rgba(0,0,0,.2);z-index:55;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
 .ax-top.is-on{opacity:1;transform:none;pointer-events:auto}
 .ax-top:hover{background:#111111}
 header nav a{position:relative}
@@ -213,6 +213,24 @@ header nav a:hover::after,.ax-glassnav nav a:hover::after{transform:scaleX(1)}
 </template>
 <script src="axtion.js"></script>
 <script src="fx.js" defer></script>
+<script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
+<script>
+window.botpress && window.botpress.init({
+  botId: "e467a49a-3e6f-4bcf-97ba-7645201f096e",
+  clientId: "26c9eb21-b6e5-4994-8c25-3d5891c02288",
+  configuration: {
+    botName: "Axe | Axtion assistant",
+    botDescription: "Ask about AI receptionists, chatbots, reporting and automation. Replies in seconds.",
+    color: "#111111",
+    variant: "solid",
+    themeMode: "light",
+    fontFamily: "inter",
+    radius: 1,
+    email: { title: "info.axtionsolutions@gmail.com", link: "mailto:info.axtionsolutions@gmail.com" },
+    website: { title: "Book a free call", link: "https://calendly.com/info-axtionsolutions/30min" }
+  }
+});
+</script>
 <script>
 class Component extends DCLogic {
   renderVals() {
