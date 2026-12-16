@@ -250,7 +250,7 @@ function profile(raw,name,chips){
   rows.sort((a,b)=>a._d-b._d);
   const hasTime=rows.some(r=>r._d.getHours()||r._d.getMinutes());
   const money=nums.filter(c=>/revenue|amount|total|sales|price|value|paid|income|cost|tip/i.test(c));
-  return {name,raw,rows,dateCol,nums,cats,money,hasTime,chips:chips||autoChips(nums,cats,money),end:rows.length?rows[rows.length-1]._d:new Date()};
+  return {noun:null,name,raw,rows,dateCol,nums,cats,money,hasTime,chips:chips||autoChips(nums,cats,money),end:rows.length?rows[rows.length-1]._d:new Date()};
 }
 function autoChips(nums,cats,money){const m=(money[0]||nums[0]||'records').toLowerCase(),c=cats[0];const out=['Total '+m+' last month','Trend by week'];if(c){out.push('Top '+c.toLowerCase()+' by '+m);out.push(m+' by '+c.toLowerCase())}out.push('Busiest day of the week');return out}
 
@@ -263,7 +263,7 @@ function inRange(rows,[s,e]){return rows.filter(r=>r._d>=s&&r._d<=e)}
 function prevRange([s,e]){const len=e-s;const pe=new Date(s-1),ps=new Date(pe-len);return[ps,pe]}
 function base(){return S.fcol&&S.fval?D.rows.filter(r=>r[S.fcol]===S.fval):D.rows}
 function group(rows,keyFn,m){const g=new Map();rows.forEach(r=>{const k=keyFn(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)});return[...g].map(([k,rs])=>({k,v:val(rs,m),n:rs.length}))}
-const mname=m=>m.agg==='count'?'records':(m.agg==='avg'?'average '+m.col.toLowerCase():m.col.toLowerCase());
+const mname=m=>m.agg==='count'?(D.noun||'records'):(m.agg==='avg'?'average '+m.col.toLowerCase():m.col.toLowerCase());
 const fm=(v,m)=>m.agg==='count'?Math.round(v).toLocaleString('en-CA'):fmtNum(v,m.money);
 const periodName=d=>d===0?'all time':d===365?'the last 12 months':'the last '+d+' days';
 
@@ -327,7 +327,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 /* ---------- question answering ---------- */
 function timeFrom(q){
   const e=new Date(D.end);e.setHours(23,59,59,999);const s=new Date(e);s.setHours(0,0,0,0);
-  const mk=(a,b,label)=>({range:[a,b],label});
+  const mk=(a,b,label)=>({range:[a,b],label,phrase:/^(today|yesterday|this |last week)/.test(label)?label:(label==='all time'?'across all time':'in '+label)});
   let m;
   if(/\btoday\b/.test(q))return mk(s,e,'today');
   if(/\byesterday\b/.test(q)){const a=new Date(s);a.setDate(a.getDate()-1);const b=new Date(a);b.setHours(23,59,59,999);return mk(a,b,'yesterday')}
@@ -340,7 +340,7 @@ function timeFrom(q){
   if(/last year|past year|12 months/.test(q)){const a=new Date(s);a.setDate(a.getDate()-364);return mk(a,e,'the last 12 months')}
   for(let i=0;i<12;i++){if(new RegExp('\\b'+MONTHS[i]+'\\b').test(q)){let y=e.getFullYear();if(i>e.getMonth())y--;return mk(new Date(y,i,1),new Date(y,i+1,0,23,59,59),MONTHS[i].replace(/^./,c=>c.toUpperCase()))}}
   if(/all time|ever|overall|in total/.test(q))return mk(D.rows[0]._d,e,'all time');
-  return{range:rangeOf(S.period,D.end),label:periodName(S.period)};
+  const pl=periodName(S.period);return{range:rangeOf(S.period,D.end),label:pl,phrase:pl==='all time'?'across all time':'in '+pl};
 }
 const stem=w=>w.toLowerCase().replace(/(ies)$/,'y').replace(/(es|s)$/,'');
 function answer(qRaw){
@@ -369,32 +369,33 @@ function answer(qRaw){
   const top=/\b(top|best|most|highest|biggest|busiest|leading|which|who)\b/.test(q)||low;
   // compute
   let rows=inRange(D.rows,t.range);
+  filters.sort((a,b)=>q.indexOf(a[1].toLowerCase().slice(0,5))-q.indexOf(b[1].toLowerCase().slice(0,5)));
   const groupFilters=compare?[]:filters.filter(([c])=>c!==by);
   groupFilters.forEach(([c,v])=>{rows=rows.filter(r=>r[c]===v)});
   const how=[['Measure',mname(m)],['Period',t.label]].concat(groupFilters.map(([c,v])=>[c,v]));
   let big='',chartData=null;
   if(compare&&filters.length>=2){
     const [a,b]=filters;const va=val(rows.filter(r=>r[a[0]]===a[1]),m),vb=val(rows.filter(r=>r[b[0]]===b[1]),m);
-    const diff=pct(va,vb);big=esc(a[1])+': <b>'+fm(va,m)+'</b> vs '+esc(b[1])+': <b>'+fm(vb,m)+'</b>'+(diff==null?'':' ('+esc(a[1])+' is '+Math.abs(diff).toFixed(0)+'% '+(diff>=0?'higher':'lower')+')')+' in '+t.label+'.';
+    const diff=pct(va,vb);big=esc(a[1])+': <b>'+fm(va,m)+'</b> vs '+esc(b[1])+': <b>'+fm(vb,m)+'</b>'+(diff==null?'':' ('+esc(a[1])+' is '+Math.abs(diff).toFixed(0)+'% '+(diff>=0?'higher':'lower')+')')+' '+t.phrase+'.';
     how.push(['Compared',a[1]+' vs '+b[1]]);chartData={type:'bar',labels:[a[1],b[1]],values:[va,vb]};
   }else if(trend){
     const s=series(rows,m,t.range);const first=s.values.slice(0,Math.max(1,Math.floor(s.values.length/4))),last=s.values.slice(-Math.max(1,Math.floor(s.values.length/4)));
     const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;const ch=pct(avg(last),avg(first));
-    big='Over '+t.label+', '+mname(m)+' per '+s.grain+' went from about <b>'+fm(avg(first),m)+'</b> to <b>'+fm(avg(last),m)+'</b>'+(ch==null?'.':' ('+(ch>=0?'up ':'down ')+Math.abs(ch).toFixed(0)+'%).');
+    big=t.phrase.replace(/^in /,'Over ').replace(/^./,c=>c.toUpperCase())+', '+mname(m)+' per '+s.grain+' went from about <b>'+fm(avg(first),m)+'</b> to <b>'+fm(avg(last),m)+'</b>'+(ch==null?'.':' ('+(ch>=0?'up ':'down ')+Math.abs(ch).toFixed(0)+'%).');
     how.push(['Shown','per '+s.grain]);chartData={type:'line',labels:s.labels,values:s.values};
   }else if(by){
     const keyFn=by==='_dow'?(r=>DOW[r._d.getDay()]):by==='_hour'?(r=>r._d.getHours()):(r=>r[by]);
     let g=group(rows,keyFn,m).sort((a,b)=>low?a.v-b.v:b.v-a.v);
     if(by==='_hour')g=g.map(x=>({...x,k:hr(x.k)}));
     const name=by==='_dow'?'day':by==='_hour'?'time of day':by.toLowerCase();
-    if(!g.length)big='There is no data for '+t.label+'.';
-    else if(top)big=(low?'The lowest ':'The top ')+name+' for '+mname(m)+' in '+t.label+' is <b>'+esc(g[0].k)+'</b> with '+fm(g[0].v,m)+(g[1]?', ahead of '+esc(g[1].k)+' ('+fm(g[1].v,m)+').':'.');
-    else big=mname(m).replace(/^./,c=>c.toUpperCase())+' by '+name+' in '+t.label+': '+g.slice(0,4).map(x=>esc(x.k)+' <b>'+fm(x.v,m)+'</b>').join(', ')+(g.length>4?' and more.':'.');
+    if(!g.length)big='There is no data '+t.phrase.replace(/^in /,'for ')+'.';
+    else if(top)big=(low?'The lowest ':'The top ')+name+' for '+mname(m)+' '+t.phrase+' is <b>'+esc(g[0].k)+'</b> with '+fm(g[0].v,m)+(g[1]?', ahead of '+esc(g[1].k)+' ('+fm(g[1].v,m)+').':'.');
+    else big=mname(m).replace(/^./,c=>c.toUpperCase())+' by '+name+' '+t.phrase+': '+g.slice(0,4).map(x=>esc(x.k)+' <b>'+fm(x.v,m)+'</b>').join(', ')+(g.length>4?' and more.':'.');
     how.push(['Grouped by',name]);
     const gg=by==='_dow'?[1,2,3,4,5,6,0].map(d=>g.find(x=>x.k===DOW[d])||{k:DOW[d],v:0}):g.slice(0,10);
     chartData={type:'bar',labels:gg.map(x=>by==='_dow'?String(x.k).slice(0,3):x.k),values:gg.map(x=>x.v),horizontal:by!=='_dow'};
   }else{
-    const v=val(rows,m);big=(groupFilters.length?groupFilters.map(f=>esc(f[1])).join(', ')+': ':'')+mname(m).replace(/^./,c=>c.toUpperCase())+' in '+t.label+' was <b>'+fm(v,m)+'</b>'+(m.agg==='count'?'':' across '+rows.length.toLocaleString('en-CA')+' records')+'.';
+    const v=val(rows,m);const pre=groupFilters.length?groupFilters.map(f=>esc(f[1])).join(', ')+': ':'';big=m.agg==='count'?pre+'<b>'+fm(v,m)+'</b> '+mname(m)+' '+t.phrase+'.':pre+mname(m).replace(/^./,c=>c.toUpperCase())+' '+t.phrase+' was <b>'+fm(v,m)+'</b> across '+rows.length.toLocaleString('en-CA')+' '+(D.noun||'records')+'.';
   }
   $('#answer').innerHTML='<p class="mono" style="margin:0;color:var(--soft)">Answer · “'+esc(qRaw)+'”</p><p class="big" style="margin:10px 0 0">'+big+'</p><div class="how">How I read it: '+how.map(([a,b])=>'<span>'+esc(a)+': '+esc(b)+'</span>').join('')+'</div>'+(chartData?'<div class="minichart"><canvas id="ansChart" role="img" aria-label="Answer chart"></canvas></div>':'');
   if(chartData)chart('ansChart',chartData.type,chartData.labels,chartData.values,{horizontal:chartData.horizontal,highlight:chartData.type==='bar'&&!compare,fmt:v=>fm(v,m)});
@@ -418,7 +419,7 @@ function load(d){
   $('#answer').innerHTML='<p class="mono" style="margin:0;color:var(--soft)">Answer</p><p style="color:var(--soft);margin-top:10px">Ask a question or tap a suggestion.</p>';
   render();
 }
-function loadSample(k){const raw=gen(k);load(profile(raw,SAMPLES[k].name,SAMPLES[k].chips))}
+function loadSample(k){const raw=gen(k);const d=profile(raw,SAMPLES[k].name,SAMPLES[k].chips);d.noun={barber:'visits',clinic:'appointments',hvac:'jobs'}[k];load(d)}
 document.querySelectorAll('[data-ds]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-ds]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));loadSample(b.dataset.ds)}));
 document.querySelectorAll('#periods button').forEach(b=>b.addEventListener('click',()=>{S.period=+b.dataset.p;document.querySelectorAll('#periods button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
 $('#measure').addEventListener('change',e=>{S.measure=e.target.value;render()});
