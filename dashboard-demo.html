@@ -273,7 +273,7 @@ function chart(id,type,labels,data,opts={}){
   const el=document.getElementById(id);if(!el||!window.Chart)return;
   charts[id]=new Chart(el,{type,data:{labels,datasets:[{data,borderColor:'#111111',backgroundColor:type==='line'?'rgba(185,211,138,.35)':(opts.colors||labels.map((_,i)=>i===0&&opts.highlight?'#111111':'#B9D38A')),fill:type==='line',tension:.3,pointRadius:0,borderWidth:type==='line'?2:0,borderRadius:8,maxBarThickness:46}]},
     options:{responsive:true,maintainAspectRatio:false,animation:{duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:500},indexAxis:opts.horizontal?'y':'x',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+opts.fmt(c.parsed[opts.horizontal?'x':'y'])}}},
-      scales:{x:{grid:{display:false},ticks:{maxTicksLimit:opts.horizontal?6:8,font:{family:'DM Sans'},callback:opts.horizontal?(v=>opts.fmt(v)):undefined}},y:{grid:{color:'#EEEEE8'},ticks:{maxTicksLimit:6,font:{family:'DM Sans'},callback:opts.horizontal?undefined:(v=>opts.fmt(v))}}}}});
+      scales:(()=>{const val={grid:{color:'#EEEEE8'},ticks:{maxTicksLimit:6,font:{family:'DM Sans'},callback:v=>opts.fmt(v)}},cat={grid:{display:false},ticks:{autoSkip:true,maxTicksLimit:opts.horizontal?12:8,font:{family:'DM Sans'}}};return opts.horizontal?{x:val,y:cat}:{x:cat,y:val}})()}});
 }
 function series(rows,m,range){
   const [s,e]=range,span=(e-s)/864e5,grain=span<=45?'day':span<=400?'week':'month';
@@ -281,6 +281,7 @@ function series(rows,m,range){
   const g=new Map();const cur=new Date(s);
   while(cur<=e){g.set(key(cur),[]);cur.setDate(cur.getDate()+1)}
   rows.forEach(r=>{const k=key(r._d);if(g.has(k))g.get(k).push(r)});
+  if(grain!=='day'){const cnt=new Map();const c2=new Date(s);while(c2<=e){const k=key(c2);cnt.set(k,(cnt.get(k)||0)+1);c2.setDate(c2.getDate()+1)}const full=grain==='week'?7:28;[...g.keys()].forEach(k=>{if((cnt.get(k)||0)<full&&g.size>3)g.delete(k)})}
   const lbl=k=>{const p=k.split('-');return grain==='month'?MONTHS[+p[1]-1].slice(0,3).replace(/^./,c=>c.toUpperCase())+' '+p[0].slice(2):new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-CA',{month:'short',day:'numeric'})};
   return{grain,labels:[...g.keys()].map(lbl),values:[...g.values()].map(rs=>val(rs,m))};
 }
