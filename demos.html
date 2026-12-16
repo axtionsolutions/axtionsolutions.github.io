@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demos · Axtion AI Automation and Business Solutions</title>
+<meta name="description" content="Try Axtion's live demos: call our AI receptionist and chat with our AI booking assistant.">
+<meta property="og:title" content="Live demos · Axtion AI Automation and Business Solutions">
+<meta property="og:description" content="Try Axtion's live demos: call our AI receptionist and chat with our AI booking assistant.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23111111'/%3E%3Cpath d='M6 23 L14 7 L22 23' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9.5 17 H21' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='22.5' cy='17' r='2' fill='%23B9D38A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&amp;family=Crimson+Text:wght@400;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#000000}a:hover{color:#6F6F6F}
+h1,h2,h3{font-family:'Crimson Text',Georgia,serif;font-weight:400;color:#000000}
+input[type=range]{width:100%;accent-color:#111111;height:28px}
+.ax-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ax-track{display:flex;width:max-content;animation:ax-scroll 45s linear infinite}
+.ax-marquee:hover .ax-track,.ax-marquee:focus-within .ax-track{animation-play-state:paused}
+@keyframes ax-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.ax-track{animation:none}}
+
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+img{max-width:100%}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #6B8F2F;outline-offset:3px;border-radius:6px}
+.ax-skip{position:absolute;left:12px;top:-60px;z-index:100;background:#111111;color:#FFFFFF;padding:12px 18px;border-radius:10px;font:600 15px 'DM Sans',sans-serif;text-decoration:none}
+.ax-skip:focus{top:12px}
+header a,footer a{display:inline-flex;align-items:center;min-height:44px}
+button,[role=tab]{min-height:44px}
+a,button,[role=tab],input[type=range]{cursor:pointer}
+button,a{transition:background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
+@media (max-width: 900px){
+  h1{font-size:56px !important;letter-spacing:-1.6px !important;line-height:0.98 !important}
+  h2{font-size:38px !important;letter-spacing:-1px !important}
+  header nav{order:3;width:100%;gap:18px !important;overflow-x:auto}
+}
+@media (max-width: 900px){
+  section > header + div{padding-top:200px !important}
+  [style*="font-size: 40px"]{font-size:30px !important}
+  [style*="font-size: 60px"],[style*="font-size: 52px"]{font-size:40px !important}
+  [style*="padding: 48px; max-width: 560px"]{padding:28px !important}
+  [style*="min-height: 520px"]{min-height:560px !important}
+}
+@media (max-width: 600px){
+  section > header + div{padding-top:230px !important}
+  [style*="padding: 40px"],[style*="padding: 44px"],[style*="padding: 36px"]{padding:24px !important}
+  h1{font-size:44px !important}
+  h2{font-size:32px !important}
+  section > div, section, footer > div{padding-left:20px !important;padding-right:20px !important}
+  section, section > div{padding-top:64px !important;padding-bottom:64px !important}
+  section > header + div{padding-top:230px !important}
+  section[aria-label] > div{padding-top:32px !important;padding-bottom:32px !important}
+}
+
+/* Effects */
+.ax-progress{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#B9D38A,#DFE9CC);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.ax-glassnav{position:fixed;top:12px;left:50%;width:min(1220px,calc(100% - 24px));transform:translate(-50%,-160%);display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;padding:6px 8px 6px 22px;border-radius:999px;background:rgba(17,17,17,.8);backdrop-filter:blur(18px) saturate(160%);font-family:'DM Sans',system-ui,sans-serif;-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(0,0,0,.22);z-index:55;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ax-glassnav.is-on{transform:translate(-50%,0)}
+.ax-glassnav nav{gap:24px !important;flex-wrap:nowrap !important}
+.ax-glassnav > a:last-child{background:#DFE9CC;color:#111111 !important;border-color:#DFE9CC !important;font-weight:700 !important}
+[data-fx]{transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--fx-delay,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--fx-delay,0ms)}
+[data-fx=out]{opacity:0;transform:translateY(22px)}
+[data-fx=in]{opacity:1;transform:none}
+section img[fetchpriority]{transform:translate3d(0,calc(var(--sy,0) * .28px),0) scale(1.08);will-change:transform}
+.ax-float{animation:ax-bob 7s ease-in-out infinite}
+.ax-float-r{animation-delay:-3.5s}
+@keyframes ax-bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.ax-ev{opacity:0;animation:ax-ev 7.5s ease infinite}
+@keyframes ax-ev{0%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
+.ax-bar{transform-origin:0 50%;animation:ax-fill 3.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes ax-fill{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
+.ax-glow{animation:ax-drift 16s ease-in-out infinite alternate}
+@keyframes ax-drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-60px,40px) scale(1.15)}}
+[data-spot]{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+[data-spot]::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 60%);z-index:0}
+[data-spot=light]::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(185,211,138,.18),transparent 60%)}
+[data-spot]:hover::before{opacity:1}
+[data-spot] > *{position:relative;z-index:1}
+[data-spot=dark]:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(17,17,17,.14)}
+[role=tab]:hover,button:hover{filter:brightness(1.04)}
+
+.ax-top{position:fixed;right:24px;bottom:100px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#FFFFFF;background:rgba(17,17,17,.72);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px rgba(0,0,0,.2);z-index:55;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.ax-top.is-on{opacity:1;transform:none;pointer-events:auto}
+.ax-top:hover{background:#111111}
+header nav a{position:relative}
+header nav a::after,.ax-glassnav nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+header nav a:hover::after,.ax-glassnav nav a:hover::after{transform:scaleX(1)}
+.ax-glassnav nav a{position:relative}
+[data-spot=dark]:not(:has(>[data-spot])):hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(17,17,17,.10)}
+.ax-grid{animation:ax-grid 24s linear infinite}
+@keyframes ax-grid{from{background-position:0 0}to{background-position:56px 56px}}
+@media (prefers-reduced-motion: reduce){.ax-top{transition:none}.ax-grid{animation:none}}
+@media (max-width:1240px){.ax-float{width:220px !important;padding:16px !important}.ax-float-l{left:20px !important;transform-origin:top left}.ax-float-r{right:20px !important;transform-origin:top right}.ax-float-l .ax-ev:nth-child(3){display:none !important}.ax-float-r p:nth-child(2){font-size:28px !important}}
+@media (max-width:1180px){.ax-glassnav nav{display:none !important}}
+@media (prefers-reduced-motion: reduce){.ax-float,.ax-ev,.ax-bar,.ax-glow{animation:none !important;opacity:1 !important}section img[fetchpriority]{transform:none !important}[data-fx]{opacity:1 !important;transform:none !important}.ax-glassnav{transition:none}}
+</style>
+</head>
+<body>
+<a class="ax-skip" href="#main-content">Skip to main content</a>
+<div id="page"></div>
+<template id="page-template">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1C1A16; background: #FFFFFF; min-width: 0">
+<header style="background: #111111">
+<div style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 25 L14 5 L24 25" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 17 H23" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="5" r="3.2" fill="#FFFFFF"/><circle cx="25.6" cy="17" r="2" fill="#B9D38A"/></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-family: Manrope, sans-serif; font-size: 23px; font-weight: 600; letter-spacing: -1.2px" >Axt<span style="background: linear-gradient(180deg, #B9D38A 0 35%, #FFFFFF 35% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent">i</span>on</span><span style="font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 8.5px; letter-spacing: 1.1px; text-transform: uppercase; opacity: 0.75">AI Automation &amp; Business Solutions</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 13px; font-weight: 500">
+<a href="services.html" style="color: #C9C9C4; text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent">Services</a>
+<a href="demos.html" aria-current="page" style="color: #FFFFFF; text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid #FFFFFF">Demos</a>
+<a href="value.html" style="color: #C9C9C4; text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent">Value</a>
+<a href="approach.html" style="color: #C9C9C4; text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent">Approach</a>
+<a href="faq.html" style="color: #C9C9C4; text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent">FAQ</a>
+<a href="contact.html" style="color: #C9C9C4; text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent">Contact</a>
+</nav>
+<a href="https://calendly.com/info-axtionsolutions/30min" target="_blank" rel="noopener" style="border: 1px solid #FFFFFF66; color: #FFFFFF; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 500">Book a consultation ↗</a>
+</div>
+</header>
+<section style="position: relative; overflow: hidden; background: #EEF2E6; color: #111111; border-bottom: 1px solid #DDE5CF">
+<div aria-hidden="true" class="ax-glow" style="position: absolute; width: 560px; height: 560px; left: -140px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(185,211,138,0.55), rgba(185,211,138,0) 65%)"></div>
+<div aria-hidden="true" class="ax-glow" style="position: absolute; width: 520px; height: 520px; right: -120px; bottom: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.9), rgba(255,255,255,0) 65%); animation-delay: -8s"></div>
+<div aria-hidden="true" class="ax-grid" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%)"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 32px 96px; text-align: center">
+<p style="margin: 0 0 18px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 1.7px; text-transform: uppercase; color: #5B6B40">Live demos</p>
+<h1 id="main-content" tabindex="-1" style="margin: 0; font-size: 72px; line-height: 0.92; letter-spacing: -2.6px; max-width: 980px; margin: 0 auto; color: #000000">Try it before you buy it</h1>
+<p style="margin: 28px auto 0; font-size: 18px; line-height: 1.7; color: #4A4F45; max-width: 640px">Call our AI receptionist or chat with our AI booking assistant, right now. Both demos run on the same tools we set up for clients, using made-up businesses.</p>
+</div>
+</section>
+
+<section id="receptionist" style="max-width: 1240px; margin: 0 auto; padding: 104px 32px 96px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: stretch">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0 0 18px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 1.7px; text-transform: uppercase; color: #6B6B6B">Demo 1 · AI Receptionist</p>
+<h2 style="margin: 0; font-size: 60px; line-height: 0.95; letter-spacing: -2px">Call Ava, our AI receptionist</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #5E5E5E">Ava answers the phone for <strong style="color: #111111">Axtion Demo Clinic</strong>, a made-up physiotherapy clinic. Ask her anything a patient would, then book an appointment and hear how she handles it.</p>
+<a href="tel:+17163403373" data-spot="light" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; background: #111111; color: #FFFFFF; text-decoration: none; padding: 18px 28px; border-radius: 999px; font-size: 22px; font-weight: 700; letter-spacing: -0.3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" stroke="#DFE9CC" stroke-width="2" stroke-linejoin="round"/></svg>+1 (716) 340-3373</a>
+<div style="background: #F3F3EE; border-radius: 20px; padding: 28px">
+<p style="margin: 0 0 16px; font-size: 15px; font-weight: 700">Things to try on the call</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px"><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: #111111"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><span>Book a physio appointment from start to finish</span></li><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: #111111"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><span>Ask what a massage costs and whether they bill insurance</span></li><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: #111111"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><span>Ask if you need a doctor's referral</span></li><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: #111111"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">4</span><span>Ask Ava if she's a real person</span></li></ul>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.7; color: #6B6B6B">Demo notes: the clinic is fictional and nothing is actually booked. The demo line uses a US number, so long-distance charges may apply from some Canadian landlines (most cell plans include it). Calls end after 5 minutes. Client setups use a local number.</p>
+</div>
+<div data-spot="light" style="flex: 1 1 420px; min-width: 0; background: #111111; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0 0 6px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: #B9D38A">Example call · Axtion Demo Clinic</p>
+<div style="align-self: flex-start; max-width: 86%"><p style="margin: 0 0 4px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.55); text-align: left">Ava · AI receptionist</p><p style="margin: 0; background: #FFFFFF; color: #111111; border: 1px solid rgba(255,255,255,0.14); padding: 12px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.5">Thanks for calling Axtion Demo Clinic, this is Ava. How can I help you today?</p></div><div style="align-self: flex-end; max-width: 86%"><p style="margin: 0 0 4px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.55); text-align: right">Caller</p><p style="margin: 0; background: #111111; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.14); padding: 12px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.5">Hi, I'd like to book a physio appointment for my lower back.</p></div><div style="align-self: flex-start; max-width: 86%"><p style="margin: 0 0 4px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.55); text-align: left">Ava · AI receptionist</p><p style="margin: 0; background: #FFFFFF; color: #111111; border: 1px solid rgba(255,255,255,0.14); padding: 12px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.5">I can help with that. What's your first and last name?</p></div><div style="align-self: flex-end; max-width: 86%"><p style="margin: 0 0 4px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.55); text-align: right">Caller</p><p style="margin: 0; background: #111111; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.14); padding: 12px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.5">Sam Patel.</p></div><div style="align-self: flex-start; max-width: 86%"><p style="margin: 0 0 4px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.55); text-align: left">Ava · AI receptionist</p><p style="margin: 0; background: #FFFFFF; color: #111111; border: 1px solid rgba(255,255,255,0.14); padding: 12px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.5">Thanks, Sam. Would Tuesday at 5 p.m. or Thursday at 11 a.m. work better?</p></div><div style="align-self: flex-end; max-width: 86%"><p style="margin: 0 0 4px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.55); text-align: right">Caller</p><p style="margin: 0; background: #111111; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.14); padding: 12px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.5">Thursday works.</p></div><div style="align-self: flex-start; max-width: 86%"><p style="margin: 0 0 4px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.55); text-align: left">Ava · AI receptionist</p><p style="margin: 0; background: #FFFFFF; color: #111111; border: 1px solid rgba(255,255,255,0.14); padding: 12px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.5">You're booked for a physiotherapy first visit on Thursday at 11 a.m. You'll get a text confirmation shortly.</p></div>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.6)">An example of how a booking call goes. Call the number to hear the real thing.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 72px"><div style="flex: 1 1 220px; min-width: 0; border-top: 1px solid #E9E9E9; padding-top: 24px"><p style="margin: 0 0 14px; font-size: 44px; font-weight: 300; line-height: 1; color: #8C8F94">01</p><h3 style="margin: 0 0 8px; font-size: 26px">Answers</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5E5E5E">Picks up every call in a natural voice, day or night, and on weekends.</p></div><div style="flex: 1 1 220px; min-width: 0; border-top: 1px solid #E9E9E9; padding-top: 24px"><p style="margin: 0 0 14px; font-size: 44px; font-weight: 300; line-height: 1; color: #8C8F94">02</p><h3 style="margin: 0 0 8px; font-size: 26px">Books</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5E5E5E">Asks the right questions and puts the appointment straight into your calendar.</p></div><div style="flex: 1 1 220px; min-width: 0; border-top: 1px solid #E9E9E9; padding-top: 24px"><p style="margin: 0 0 14px; font-size: 44px; font-weight: 300; line-height: 1; color: #8C8F94">03</p><h3 style="margin: 0 0 8px; font-size: 26px">Confirms</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5E5E5E">Texts the customer a confirmation and sends you a summary of the call.</p></div></div>
+</section>
+<div style="max-width: 1176px; margin: 0 auto; border-top: 1px solid #E9E9E9"></div>
+
+<section id="chatbot" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 112px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0 0 18px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 1.7px; text-transform: uppercase; color: #6B6B6B">Demo 2 · AI Chatbot</p>
+<h2 style="margin: 0; font-size: 60px; line-height: 0.95; letter-spacing: -2px">Chat with Max, our AI booking assistant</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #5E5E5E">Max works the website chat for <strong style="color: #111111">Axtion Demo Barbershop</strong>, a made-up shop in Mississauga. He answers questions about prices, hours and barbers, and books appointments, the way a chatbot on your own website or Instagram would.</p>
+<div style="background: #F3F3EE; border-radius: 20px; padding: 28px">
+<p style="margin: 0 0 16px; font-size: 15px; font-weight: 700">Things to try in the chat</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px"><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: #111111"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><span>"How much is a skin fade?"</span></li><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: #111111"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><span>"Can I book with Marco on Saturday?"</span></li><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: #111111"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><span>"Do you take walk-ins? Is there parking?"</span></li><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: #111111"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">4</span><span>"Book me a haircut and beard this week"</span></li></ul>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.7; color: #6B6B6B">Demo notes: the barbershop is fictional and nothing is actually booked. Please don't share real personal details in the demo. For a client, the chatbot is trained on their own services and connects to their real booking calendar.</p>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; border-radius: 24px; overflow: hidden; border: 1px solid #DCDCD5; box-shadow: 0 30px 80px rgba(17,17,17,0.12); background: #FFFFFF">
+<div style="display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: #F3F3EE; border-bottom: 1px solid #E4E4DD"><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #E2B4A8"></span><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #E6D49C"></span><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B9D38A"></span><span style="margin-left: 10px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 12px; color: #6B6B6B">Axtion Demo Barbershop · website chat</span></div>
+<iframe title="Demo chatbot: Max, booking assistant for Axtion Demo Barbershop" src="https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl=https://axtionsolutions.github.io/demo-chat.json" loading="lazy" style="display: block; width: 100%; height: 620px; border: 0"></iframe>
+</div>
+</div>
+</section>
+<div style="background: #DFE9CC"><section id="contact" style="max-width: 900px; margin: 0 auto; padding: 112px 32px; text-align: center">
+<p style="margin: 0 0 18px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 1.7px; text-transform: uppercase; color: #4F5A3D">Get started</p>
+<h2 style="margin: 0; font-size: 64px; line-height: 0.95; letter-spacing: -2.2px">Put your busywork on autopilot</h2>
+<p style="margin: 28px auto 0; font-size: 17px; line-height: 1.7; color: #3C4043; max-width: 600px">Book a complimentary 30-minute consultation. We'll look at how your business runs today and show you where automation pays off first.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px"><a href="https://calendly.com/info-axtionsolutions/30min" target="_blank" rel="noopener" style="background: #111111; color: #FFFFFF; text-decoration: none; padding: 16px 26px; border-radius: 999px; font-size: 15px; font-weight: 700">Book a consultation</a><a href="services.html" style="color: #000000; text-decoration: none; padding: 16px 4px; font-size: 15px; font-weight: 700">Explore services →</a></div>
+</section></div>
+<footer style="background: #111111; color: #FFFFFF"><div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 44px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 2 1 300px; min-width: 0">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 25 L14 5 L24 25" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 17 H23" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="5" r="3.2" fill="#FFFFFF"/><circle cx="25.6" cy="17" r="2" fill="#B9D38A"/></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-family: Manrope, sans-serif; font-size: 23px; font-weight: 600; letter-spacing: -1.2px" >Axt<span style="background: linear-gradient(180deg, #B9D38A 0 35%, #FFFFFF 35% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent">i</span>on</span><span style="font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 8.5px; letter-spacing: 1.1px; text-transform: uppercase; opacity: 0.75">AI Automation &amp; Business Solutions</span></span>
+</a>
+<p style="margin: 24px 0 0; font-family: 'Crimson Text', Georgia, serif; font-size: 30px; line-height: 1.1; letter-spacing: -0.6px; color: #FFFFFF; max-width: 340px">Less busywork.<br>More business.</p>
+<p style="margin: 22px 0 0; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #8A8A85">Toronto, ON · Canada</p>
+<p style="margin: 8px 0 0; font-size: 14px; color: #FFFFFF"><a href="mailto:info.axtionsolutions@gmail.com" style="color: inherit; text-decoration: none">info.axtionsolutions@gmail.com</a></p>
+</div>
+<div style="flex: 1 1 150px"><p style="margin: 0 0 16px; font-size: 14px; font-weight: 600">Company</p><div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px"><a href="services.html" style="color: #A8A8A3; text-decoration: none">Services</a><a href="demos.html" style="color: #A8A8A3; text-decoration: none">Live demos</a><a href="value.html" style="color: #A8A8A3; text-decoration: none">Value</a><a href="approach.html" style="color: #A8A8A3; text-decoration: none">Approach</a><a href="faq.html" style="color: #A8A8A3; text-decoration: none">FAQ</a><a href="contact.html" style="color: #A8A8A3; text-decoration: none">Contact us</a></div></div>
+<div style="flex: 1 1 150px"><p style="margin: 0 0 16px; font-size: 14px; font-weight: 600">Services</p><div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: #A8A8A3"><span>Workflow automation</span><span>Systems integration</span><span>AI communication</span><span>Document processing</span></div></div>
+<div style="flex: 1 1 150px"><p style="margin: 0 0 16px; font-size: 14px; font-weight: 600">Contact</p><div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: #A8A8A3"><a href="https://calendly.com/info-axtionsolutions/30min" target="_blank" rel="noopener" style="color: #A8A8A3; text-decoration: none">Book a consultation</a><a href="mailto:info.axtionsolutions@gmail.com" style="color: #A8A8A3; text-decoration: none">info.axtionsolutions@gmail.com</a><span>Greater Toronto Area</span></div></div>
+</div>
+<div style="margin-top: 48px; padding-top: 22px; border-top: 1px solid #2A2A2A; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8A8A85"><span>© 2026 Axtion AI Automation and Business Solutions</span><span><a href="privacy.html" style="color: #8A8A85; text-decoration: underline">Privacy Policy</a> · Toronto · Canada</span></div>
+</div></footer>
+
+</div>
+</template>
+<script src="axtion.js"></script>
+<script src="fx.js" defer></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    return Object.assign({ book: (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const root = e && e.currentTarget && e.currentTarget.getRootNode ? e.currentTarget.getRootNode() : document;
+      const el = (root.getElementById && root.getElementById('contact')) || document.getElementById('contact');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } }, this.pageVals());
+  }
+  pageVals() {
+    return {};
+  }
+}
+axtionStart(Component);
+</script>
+</body>
+</html>

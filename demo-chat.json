@@ -1,0 +1,18 @@
+{
+  "botId": "9b834be9-4d43-4d82-822f-fd2839970325",
+  "clientId": "a73438c2-c1f5-4bcc-93cd-82f9d5b9c98c",
+  "configuration": {
+    "botName": "Max \u00b7 Axtion Demo Barbershop",
+    "botDescription": "Demo booking assistant. Ask about prices, hours or book a cut.",
+    "color": "#111111",
+    "variant": "solid",
+    "themeMode": "light",
+    "fontFamily": "inter",
+    "radius": 1,
+    "website": {},
+    "email": {},
+    "phone": {},
+    "termsOfService": {},
+    "privacyPolicy": {}
+  }
+}
