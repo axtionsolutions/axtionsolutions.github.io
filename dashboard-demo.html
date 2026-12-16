@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo: AI analytics dashboard · Axtion AI Automation and Business Solutions</title>
+<meta name="description" content="Try Axtion's analytics demo: load sample data or your own spreadsheet, get a live dashboard, an automatic summary and plain-English answers to your questions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23111111'/%3E%3Cpath d='M6 23 L14 7 L22 23' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9.5 17 H21' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='22.5' cy='17' r='2' fill='%23B9D38A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Crimson+Text:wght@400;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--ink:#111111;--muted:#5E5E5E;--soft:#6B6B6B;--line:#E6E6E0;--card:#F6F6F1;--tint:#DFE9CC;--green:#B9D38A;--deep:#5B6B40}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FBFBF8;color:var(--ink);font:15px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Crimson Text',Georgia,serif;font-weight:400;margin:0}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #6B8F2F;outline-offset:2px;border-radius:6px}
+.mono{font-family:'Roboto Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase}
+.top{background:var(--ink);color:#fff}
+.top-in{max-width:1320px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand b{font-family:Manrope,sans-serif;font-size:22px;letter-spacing:-1px}
+.top nav{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-size:13.5px;font-weight:600;border:1px solid rgba(255,255,255,.3)}
+.pill.solid{background:var(--tint);color:var(--ink);border-color:var(--tint)}
+.wrap{max-width:1320px;margin:0 auto;padding:28px}
+.intro{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;padding:20px 0 26px}
+.intro h1{font-size:54px;line-height:.95;letter-spacing:-1.8px}
+.intro p{margin:12px 0 0;color:var(--muted);max-width:640px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.field .lbl{font-size:12px;font-weight:600;color:var(--soft)}
+select{min-height:44px;border:1px solid #D8D8D0;border-radius:12px;padding:0 36px 0 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23111' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;max-width:240px}
+.seg{display:flex;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:9px;min-height:36px;padding:0 12px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--soft)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.upload{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px dashed #9AA58A;background:#F3F7EC;cursor:pointer;font-weight:600;font-size:13.5px}
+.upload input{position:absolute;width:1px;height:1px;opacity:0}
+.note{font-size:12.5px;color:var(--soft);margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.kpi .v{font-family:'Crimson Text',serif;font-size:40px;line-height:1.05;letter-spacing:-1px;margin-top:6px}
+.kpi .d{font-size:13px;font-weight:600;margin-top:4px}
+.up{color:#3F6B1F}.down{color:#A3402E}.flat{color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.card-h h2{font-size:26px;letter-spacing:-.4px}
+.chartbox{position:relative;height:280px}
+.ai{background:var(--ink);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.ai h2{color:#fff;font-size:28px}
+.ai ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.ai li{display:flex;gap:10px;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.9)}
+.ai li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:8px}
+.ask{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.askbox{display:flex;gap:8px;margin-top:4px}
+.askbox input{flex:1;min-width:0;min-height:50px;border:1px solid #D0D0C8;border-radius:14px;padding:0 16px;background:#fff}
+.btn{min-height:50px;border:0;border-radius:14px;padding:0 20px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{border:1px solid #D8D8D0;background:#fff;border-radius:999px;min-height:36px;padding:0 14px;font-size:13px;cursor:pointer}
+.chips button:hover{background:var(--card)}
+.answer{min-height:120px}
+.answer .big{font-family:'Crimson Text',serif;font-size:30px;line-height:1.15;letter-spacing:-.5px}
+.answer .how{margin-top:10px;font-size:12.5px;color:var(--soft)}
+.answer .how span{display:inline-block;background:var(--card);border-radius:8px;padding:2px 8px;margin:2px 4px 0 0}
+.minichart{position:relative;height:220px;margin-top:12px}
+table.preview{width:100%;border-collapse:collapse;font-size:13px}
+table.preview th,table.preview td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.preview th{font-weight:600;color:var(--soft)}
+.tablewrap{overflow-x:auto}
+.cta{margin:28px 0 8px;background:var(--tint);border-radius:24px;padding:34px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{font-size:40px;letter-spacing:-1px;line-height:1}
+.cta p{margin:8px 0 0;color:#3C4043;max-width:620px}
+.cta a{background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:16px 26px;font-weight:700}
+.err{color:#A3402E;font-weight:600}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.ask{grid-template-columns:minmax(0,1fr)}.intro h1{font-size:42px}}
+@media (max-width:520px){.wrap{padding:18px}.kpi .v{font-size:32px}.askbox{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<a class="brand" href="index.html" aria-label="Axtion home"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 25 L14 5 L24 25" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 17 H23" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="5" r="3.2" fill="#fff"/><circle cx="25.6" cy="17" r="2" fill="#B9D38A"/></svg><b>Axtion</b></a>
+<nav aria-label="Demo navigation"><a class="pill" href="demos.html">← All live demos</a><a class="pill solid" href="https://calendly.com/info-axtionsolutions/30min" target="_blank" rel="noopener">Book a consultation ↗</a></nav>
+</div></header>
+
+<main class="wrap" id="main-content">
+<div class="intro">
+<div>
+<p class="mono" style="margin:0 0 10px;color:var(--deep)">Demo 3 · Analytics &amp; Reporting</p>
+<h1>Your numbers, explained</h1>
+<p>Pick a sample business or load your own spreadsheet. The dashboard builds itself, writes a plain-English summary, and answers questions like “Which service made the most money last month?”</p>
+</div>
+<div class="field" style="min-width:260px">
+<span class="lbl">Business data</span>
+<div class="seg" role="group" aria-label="Sample business">
+<button type="button" data-ds="barber" aria-pressed="true">Barbershop</button>
+<button type="button" data-ds="clinic" aria-pressed="false">Clinic</button>
+<button type="button" data-ds="hvac" aria-pressed="false">HVAC</button>
+</div>
+</div>
+</div>
+
+<section class="panel" aria-label="Dashboard controls">
+<div class="controls">
+<div class="field"><span class="lbl">Period</span>
+<div class="seg" role="group" aria-label="Period" id="periods">
+<button type="button" data-p="30" aria-pressed="false">30 days</button>
+<button type="button" data-p="90" aria-pressed="true">90 days</button>
+<button type="button" data-p="365" aria-pressed="false">12 months</button>
+<button type="button" data-p="0" aria-pressed="false">All</button>
+</div></div>
+<div class="field"><label for="measure">Measure</label><select id="measure"></select></div>
+<div class="field"><label for="dim">Break down by</label><select id="dim"></select></div>
+<div class="field"><label for="filterCol">Filter</label><div style="display:flex;gap:8px"><select id="filterCol" aria-label="Filter column"></select><select id="filterVal" aria-label="Filter value"></select></div></div>
+<label class="upload" style="position:relative;margin-left:auto">⤒ Use your own CSV or Excel file<input id="file" type="file" accept=".csv,.xlsx,.xls,text/csv"></label>
+</div>
+<p class="note" id="dsNote"></p>
+</section>
+
+<section class="kpis" aria-label="Key numbers" id="kpis"></section>
+
+<div class="grid">
+<section class="panel" aria-labelledby="trendH"><div class="card-h"><h2 id="trendH">Over time</h2><span class="mono" style="color:var(--soft)" id="grainLbl"></span></div><div class="chartbox"><canvas id="trend" aria-label="Trend chart" role="img"></canvas></div></section>
+<section class="ai" aria-labelledby="aiH"><p class="mono" style="margin:0;color:var(--green)">Automatic summary</p><h2 id="aiH">What changed</h2><ul id="insights"></ul></section>
+</div>
+
+<div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<section class="panel" aria-labelledby="dimH"><div class="card-h"><h2 id="dimH">By category</h2></div><div class="chartbox"><canvas id="bydim" role="img" aria-label="Breakdown chart"></canvas></div></section>
+<section class="panel" aria-labelledby="dowH"><div class="card-h"><h2 id="dowH">Busiest days</h2></div><div class="chartbox"><canvas id="bydow" role="img" aria-label="Day of week chart"></canvas></div></section>
+</div>
+
+<section class="ask" aria-label="Ask your data">
+<div class="panel">
+<p class="mono" style="margin:0 0 8px;color:var(--deep)">Ask your data</p>
+<h2 style="font-size:30px;letter-spacing:-.5px">Ask a question in plain English</h2>
+<form class="askbox" id="askForm"><label for="q" style="position:absolute;left:-9999px">Your question</label><input id="q" autocomplete="off" placeholder="e.g. Who brought in the most revenue last month?"><button class="btn" type="submit">Ask</button></form>
+<div class="chips" id="chips"></div>
+<p class="note">Answers are worked out from the data on this page. In a client setup we connect an AI model to your real systems, so it can answer anything and email you a weekly summary.</p>
+</div>
+<div class="panel answer" aria-live="polite" id="answer"><p class="mono" style="margin:0;color:var(--soft)">Answer</p><p style="color:var(--soft);margin-top:10px">Ask a question or tap a suggestion.</p></div>
+</section>
+
+<section class="panel" style="margin-top:14px" aria-labelledby="dataH"><div class="card-h"><h2 id="dataH">The data behind it</h2><span class="note" id="rowCount" style="margin:0"></span></div><div class="tablewrap"><table class="preview" id="preview"></table></div></section>
+
+<div class="cta"><div><h2>Want this for your own numbers?</h2><p>We connect your booking system, POS, accounting or spreadsheets, build the dashboard around the questions you actually ask, and send you a plain-English summary every week.</p></div><a href="https://calendly.com/info-axtionsolutions/30min" target="_blank" rel="noopener">Book a free call ↗</a></div>
+<p class="note">Sample businesses and their numbers are made up. A file you load stays in your browser: it is not uploaded or saved anywhere.</p>
+</main>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const PALETTE=['#111111','#7C9A4B','#B9D38A','#5B6B40','#9AA58A','#C9C9C0','#3C4043','#DFE9CC'];
+const fmtNum=(v,money)=>{if(!isFinite(v))return'–';const abs=Math.abs(v);const s=abs>=1e6?(v/1e6).toFixed(1)+'M':abs>=1e4?Math.round(v/1e3)+'k':abs>=1000?(v/1e3).toFixed(1)+'k':(Math.round(v*10)/10).toLocaleString('en-CA');return (money?'$':'')+s};
+const pct=(a,b)=>b?((a-b)/Math.abs(b))*100:null;
+const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+/* ---------- sample data ---------- */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(r,items){let tot=items.reduce((s,i)=>s+i[1],0),x=r()*tot;for(const i of items){if((x-=i[1])<=0)return i[0]}return items[items.length-1][0]}
+function days(n){const out=[],t=new Date();t.setHours(0,0,0,0);for(let i=n-1;i>=0;i--){const d=new Date(t);d.setDate(t.getDate()-i);out.push(d)}return out}
+function gen(kind){
+  const r=rng(kind==='barber'?11:kind==='clinic'?22:33),rows=[];const all=days(365);
+  all.forEach((d,idx)=>{
+    const dow=d.getDay(),growth=1+idx/365*0.35,season=1+0.12*Math.sin((d.getMonth()+1)/12*Math.PI*2);
+    if(kind==='barber'){
+      if(dow===1)return;
+      const base=[0,0,14,15,19,26,32][dow]*growth*(d.getMonth()===11?1.15:1);
+      const n=Math.max(0,Math.round(base*(0.8+r()*0.4)));
+      for(let i=0;i<n;i++){
+        const svc=pick(r,[['Haircut',34],['Skin fade',28],['Haircut + beard',18],['Beard trim',10],['Kids cut',7],['Hot towel shave',3]]);
+        const price={'Haircut':35,'Skin fade':40,'Haircut + beard':50,'Beard trim':20,'Kids cut':25,'Hot towel shave':35}[svc];
+        const tip=Math.round(price*(r()<0.6?0.15:r()<0.5?0.1:0));
+        const hr=dow===0?10+Math.floor(r()*6):dow===6?9+Math.floor(r()*9):10+Math.floor(r()*10);
+        rows.push({Date:dayKey(d)+' '+String(hr).padStart(2,'0')+':'+(r()<0.5?'00':'30'),Service:svc,Barber:pick(r,[['Marco',38],['Jay',34],['Priya',28]]),Channel:pick(r,[['Online booking',45+idx/365*20],['Walk-in',35],['Phone',20-idx/365*8]]),Client:r()<0.27?'New':'Returning',Revenue:price,Tip:tip});
+      }
+    }else if(kind==='clinic'){
+      if(dow===0)return;
+      const base=[0,22,24,23,25,21,9][dow]*growth;
+      const n=Math.max(0,Math.round(base*(0.85+r()*0.3)));
+      for(let i=0;i<n;i++){
+        const svc=pick(r,[['Physio follow-up',44],['Physio assessment',16],['Massage therapy',24],['Sports rehab',10],['Orthotics fitting',6]]);
+        const price={'Physio follow-up':95,'Physio assessment':120,'Massage therapy':110,'Sports rehab':105,'Orthotics fitting':180}[svc];
+        const status=pick(r,[['Attended',88],['No-show',5+(d.getMonth()===0?3:0)],['Cancelled',7]]);
+        rows.push({Date:dayKey(d)+' '+String(8+Math.floor(r()*11)).padStart(2,'0')+':00',Service:svc,Practitioner:pick(r,[['Dr. Lee (PT)',35],['Sara (PT)',33],['Omar (RMT)',32]]),Payer:pick(r,[['Insurance',62],['Direct pay',30],['WSIB/MVA',8]]),Status:status,Revenue:status==='Attended'?price:(status==='No-show'?40:0)});
+      }
+    }else{
+      const winter=[11,0,1,2].includes(d.getMonth()),summer=[5,6,7].includes(d.getMonth());
+      const base=(dow===0?2:dow===6?4:9)*(winter?1.5:summer?1.25:0.85)*growth;
+      const n=Math.max(0,Math.round(base*(0.7+r()*0.6)));
+      for(let i=0;i<n;i++){
+        const type=winter?pick(r,[['Furnace repair',40],['Furnace install',8],['Maintenance',22],['Water heater',15],['Duct cleaning',8],['AC repair',2],['AC install',1]]):summer?pick(r,[['AC repair',36],['AC install',12],['Maintenance',20],['Water heater',12],['Duct cleaning',10],['Furnace repair',6]]):pick(r,[['Maintenance',32],['Furnace repair',16],['AC repair',12],['Water heater',16],['Duct cleaning',14],['Furnace install',5],['AC install',5]]);
+        const val={'Furnace repair':[280,520],'Furnace install':[4200,6800],'Maintenance':[129,189],'Water heater':[350,2400],'Duct cleaning':[349,499],'AC repair':[260,480],'AC install':[3800,6200]}[type];
+        rows.push({Date:dayKey(d)+' '+String(7+Math.floor(r()*12)).padStart(2,'0')+':00',Job:type,Technician:pick(r,[['Dave',30],['Luis',28],['Amir',24],['Kevin',18]]),Area:pick(r,[['Mississauga',28],['Brampton',22],['Etobicoke',18],['Oakville',16],['Vaughan',16]]),'Lead source':pick(r,[['Google',40],['Referral',25],['Repeat customer',20],['Phone call',15]]),Revenue:Math.round(val[0]+r()*(val[1]-val[0]))});
+      }
+    }
+  });
+  return rows;
+}
+const SAMPLES={
+  barber:{name:'Axtion Demo Barbershop (sample data, 12 months of visits)',chips:['Which barber brought in the most revenue last month?','How many new clients this month?','What is our busiest hour?','Compare Marco vs Jay','Revenue trend by week','Which channel brings the most bookings?']},
+  clinic:{name:'Axtion Demo Clinic (sample data, 12 months of appointments)',chips:['How many no-shows last month?','Top service by revenue this year','Which practitioner saw the most patients last 30 days?','Revenue by payer','Busiest day of the week','Average revenue per appointment']},
+  hvac:{name:'Axtion Demo HVAC (sample data, 12 months of jobs)',chips:['Which area made the most money last month?','How many furnace repairs in the last 30 days?','Top technician by revenue this year','Which lead source brings the most jobs?','Average job value','Compare Google vs Referral']}
+};
+
+/* ---------- parsing ---------- */
+function parseCSV(text){
+  const rows=[];let row=[],f='',q=false;
+  const delim=(text.split('\n')[0].match(/;/g)||[]).length>(text.split('\n')[0].match(/,/g)||[]).length?';':',';
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===delim){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  const head=(rows.shift()||[]).map((h,i)=>h.trim()||('Column '+(i+1)));
+  return rows.filter(r=>r.some(x=>x.trim()!=='')).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]||'').trim()])));
+}
+function toDate(v){
+  if(v instanceof Date)return isNaN(v)?null:v;
+  if(typeof v==='number'&&v>20000&&v<80000){return new Date(Math.round((v-25569)*864e5)+new Date().getTimezoneOffset()*6e4)}
+  if(typeof v!=='string'||!v)return null;
+  let m=v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+  if(m)return new Date(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0));
+  m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})(?:[ T](\d{1,2}):(\d{2}))?/);
+  if(m){let y=+m[3];if(y<100)y+=2000;let a=+m[1],b=+m[2];const mo=a>12?b:a,da=a>12?a:b;return new Date(y,mo-1,da,+(m[4]||0),+(m[5]||0))}
+  const t=Date.parse(v);return isNaN(t)||!/\d/.test(v)?null:new Date(t);
+}
+function toNum(v){if(typeof v==='number')return v;if(typeof v!=='string')return NaN;const s=v.replace(/[$,\s]/g,'').replace(/^\((.*)\)$/,'-$1');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)}
+
+/* ---------- state ---------- */
+let D=null,S={period:90,measure:null,dim:null,fcol:'',fval:''};
+const charts={};
+function profile(raw,name,chips){
+  const cols=Object.keys(raw[0]||{});const sample=raw.slice(0,400);
+  let dateCol=null;const nums=[],cats=[];
+  cols.forEach(c=>{
+    const vals=sample.map(r=>r[c]).filter(v=>v!==''&&v!=null);if(!vals.length)return;
+    const dOk=vals.filter(v=>toDate(v)).length/vals.length,nOk=vals.filter(v=>!isNaN(toNum(v))).length/vals.length;
+    if(!dateCol&&dOk>0.85&&(/date|time|day|created|when/i.test(c)||nOk<0.5))dateCol=c;
+    else if(nOk>0.9)nums.push(c);
+    else{const u=new Set(raw.map(r=>r[c])).size;if(u>1&&u<=40)cats.push(c)}
+  });
+  if(!dateCol)throw new Error('No date column found. Your file needs one column with dates (for example 2026-03-14).');
+  const rows=raw.map(r=>{const o={_d:toDate(r[dateCol])};nums.forEach(c=>o[c]=toNum(r[c])||0);cats.forEach(c=>o[c]=String(r[c]||'(blank)'));return o}).filter(r=>r._d);
+  rows.sort((a,b)=>a._d-b._d);
+  const hasTime=rows.some(r=>r._d.getHours()||r._d.getMinutes());
+  const money=nums.filter(c=>/revenue|amount|total|sales|price|value|paid|income|cost|tip/i.test(c));
+  return {name,raw,rows,dateCol,nums,cats,money,hasTime,chips:chips||autoChips(nums,cats,money),end:rows.length?rows[rows.length-1]._d:new Date()};
+}
+function autoChips(nums,cats,money){const m=(money[0]||nums[0]||'records').toLowerCase(),c=cats[0];const out=['Total '+m+' last month','Trend by week'];if(c){out.push('Top '+c.toLowerCase()+' by '+m);out.push(m+' by '+c.toLowerCase())}out.push('Busiest day of the week');return out}
+
+/* ---------- aggregation ---------- */
+const measures=()=>[...D.nums.map(c=>({id:'sum:'+c,label:c+' (total)',col:c,agg:'sum',money:D.money.includes(c)})),...D.nums.map(c=>({id:'avg:'+c,label:c+' (average)',col:c,agg:'avg',money:D.money.includes(c)})),{id:'count',label:'Number of records',agg:'count'}];
+function mById(id){return measures().find(m=>m.id===id)||measures()[0]}
+function val(rows,m){if(m.agg==='count')return rows.length;const s=rows.reduce((a,r)=>a+(r[m.col]||0),0);return m.agg==='avg'?(rows.length?s/rows.length:0):s}
+function rangeOf(days,end){const e=new Date(end);e.setHours(23,59,59,999);if(!days){return[D.rows[0]._d,e]}const s=new Date(e);s.setDate(s.getDate()-days+1);s.setHours(0,0,0,0);return[s,e]}
+function inRange(rows,[s,e]){return rows.filter(r=>r._d>=s&&r._d<=e)}
+function prevRange([s,e]){const len=e-s;const pe=new Date(s-1),ps=new Date(pe-len);return[ps,pe]}
+function base(){return S.fcol&&S.fval?D.rows.filter(r=>r[S.fcol]===S.fval):D.rows}
+function group(rows,keyFn,m){const g=new Map();rows.forEach(r=>{const k=keyFn(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)});return[...g].map(([k,rs])=>({k,v:val(rs,m),n:rs.length}))}
+const mname=m=>m.agg==='count'?'records':(m.agg==='avg'?'average '+m.col.toLowerCase():m.col.toLowerCase());
+const fm=(v,m)=>m.agg==='count'?Math.round(v).toLocaleString('en-CA'):fmtNum(v,m.money);
+const periodName=d=>d===0?'all time':d===365?'the last 12 months':'the last '+d+' days';
+
+/* ---------- render ---------- */
+function chart(id,type,labels,data,opts={}){
+  if(charts[id])charts[id].destroy();
+  const el=document.getElementById(id);if(!el||!window.Chart)return;
+  charts[id]=new Chart(el,{type,data:{labels,datasets:[{data,borderColor:'#111111',backgroundColor:type==='line'?'rgba(185,211,138,.35)':(opts.colors||labels.map((_,i)=>i===0&&opts.highlight?'#111111':'#B9D38A')),fill:type==='line',tension:.3,pointRadius:0,borderWidth:type==='line'?2:0,borderRadius:8,maxBarThickness:46}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:500},indexAxis:opts.horizontal?'y':'x',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+opts.fmt(c.parsed[opts.horizontal?'x':'y'])}}},
+      scales:{x:{grid:{display:false},ticks:{maxTicksLimit:opts.horizontal?6:8,font:{family:'DM Sans'},callback:opts.horizontal?(v=>opts.fmt(v)):undefined}},y:{grid:{color:'#EEEEE8'},ticks:{maxTicksLimit:6,font:{family:'DM Sans'},callback:opts.horizontal?undefined:(v=>opts.fmt(v))}}}}});
+}
+function series(rows,m,range){
+  const [s,e]=range,span=(e-s)/864e5,grain=span<=45?'day':span<=400?'week':'month';
+  const key=d=>{if(grain==='day')return dayKey(d);if(grain==='week'){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return dayKey(x)}return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+  const g=new Map();const cur=new Date(s);
+  while(cur<=e){g.set(key(cur),[]);cur.setDate(cur.getDate()+1)}
+  rows.forEach(r=>{const k=key(r._d);if(g.has(k))g.get(k).push(r)});
+  const lbl=k=>{const p=k.split('-');return grain==='month'?MONTHS[+p[1]-1].slice(0,3).replace(/^./,c=>c.toUpperCase())+' '+p[0].slice(2):new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-CA',{month:'short',day:'numeric'})};
+  return{grain,labels:[...g.keys()].map(lbl),values:[...g.values()].map(rs=>val(rs,m))};
+}
+function render(){
+  const m=mById(S.measure);const range=rangeOf(S.period,D.end);const rows=inRange(base(),range);const prev=inRange(base(),prevRange(range));
+  // KPIs
+  const count=mById('count');const total=val(rows,m),ptotal=val(prev,m);
+  const money=D.money[0];const aov=money?val(rows,{agg:'avg',col:money}):null;
+  const k=[[m.label.replace(' (total)',''),fm(total,m),pct(total,ptotal)],['Records',rows.length.toLocaleString('en-CA'),pct(rows.length,prev.length)]];
+  if(money)k.push(['Average '+money.toLowerCase(),fmtNum(aov,true),pct(aov,val(prev,{agg:'avg',col:money}))]);
+  const topDim=S.dim&&group(rows,r=>r[S.dim],m).sort((a,b)=>b.v-a.v)[0];
+  if(topDim)k.push(['Top '+S.dim.toLowerCase(),topDim.k,null,fm(topDim.v,m)+' · '+Math.round(topDim.v/(total||1)*100)+'% of total']);
+  $('#kpis').innerHTML=k.map(([l,v,c,extra])=>'<div class="kpi"><div class="mono" style="color:var(--soft)">'+esc(l)+'</div><div class="v">'+esc(v)+'</div><div class="d '+(c==null?'flat':c>=0?'up':'down')+'">'+(c==null?esc(extra||(S.period?'':'')):(c>=0?'▲ ':'▼ ')+Math.abs(c).toFixed(1)+'% vs previous '+(S.period?S.period+' days':'period'))+'</div></div>').join('');
+  // trend
+  const t=series(rows,m,range);$('#grainLbl').textContent='by '+t.grain+' · '+mname(m);
+  chart('trend','line',t.labels,t.values,{fmt:v=>fm(v,m)});
+  // by dim
+  if(S.dim){const g=group(rows,r=>r[S.dim],m).sort((a,b)=>b.v-a.v).slice(0,10);$('#dimH').textContent='By '+S.dim.toLowerCase();chart('bydim','bar',g.map(x=>x.k),g.map(x=>x.v),{horizontal:true,highlight:true,fmt:v=>fm(v,m)})}
+  // dow
+  const order=[1,2,3,4,5,6,0];const dg=group(rows,r=>r._d.getDay(),m);const dv=order.map(d=>(dg.find(x=>x.k===d)||{v:0}).v);const mx=Math.max(...dv);
+  chart('bydow','bar',order.map(d=>DOW[d].slice(0,3)),dv,{colors:dv.map(v=>v===mx?'#111111':'#B9D38A'),fmt:v=>fm(v,m)});
+  insights(rows,prev,m,range);
+}
+function insights(rows,prev,m,range){
+  const out=[];const total=val(rows,m),pt=val(prev,m),c=pct(total,pt);
+  out.push('In '+periodName(S.period)+', '+mname(m)+' came to <b>'+fm(total,m)+'</b>'+(c==null||!prev.length?'.':', '+(c>=0?'up ':'down ')+Math.abs(c).toFixed(1)+'% on the period before.'));
+  D.cats.slice(0,3).forEach((col,i)=>{
+    const g=group(rows,r=>r[col],m).sort((a,b)=>b.v-a.v);if(g.length<2)return;
+    if(i===0||col===S.dim)out.push('<b>'+esc(g[0].k)+'</b> leads '+col.toLowerCase()+' with '+fm(g[0].v,m)+' ('+Math.round(g[0].v/(total||1)*100)+'% of the total).');
+    if(prev.length){const pg=new Map(group(prev,r=>r[col],m).map(x=>[x.k,x.v]));let best=null;g.forEach(x=>{const p=pg.get(x.k);if(p>0&&x.n>=8){const ch=pct(x.v,p);if(!best||Math.abs(ch)>Math.abs(best.ch))best={k:x.k,ch}}});
+      if(best&&Math.abs(best.ch)>=10)out.push('Biggest change in '+col.toLowerCase()+': <b>'+esc(best.k)+'</b> is '+(best.ch>0?'up ':'down ')+Math.abs(best.ch).toFixed(0)+'%.')}
+  });
+  const dg=group(rows,r=>r._d.getDay(),m).sort((a,b)=>b.v-a.v);if(dg.length>2)out.push('<b>'+DOW[dg[0].k]+'</b> is the busiest day; '+DOW[dg[dg.length-1].k]+' is the quietest.');
+  if(D.hasTime){const hg=group(rows,r=>r._d.getHours(),{agg:'count'}).sort((a,b)=>b.v-a.v);if(hg.length)out.push('Peak time is around <b>'+hr(hg[0].k)+'</b>.')}
+  const st=D.cats.find(c=>rows.some(r=>/no.?show|cancel/i.test(r[c])));
+  if(st){const ns=rows.filter(r=>/no.?show/i.test(r[st])).length,pns=prev.filter(r=>/no.?show/i.test(r[st])).length;if(ns)out.push('No-shows: <b>'+ns+'</b> ('+(ns/rows.length*100).toFixed(1)+'% of appointments)'+(prev.length?', '+(ns>=pns?'up from ':'down from ')+pns+' the period before. Automatic text reminders usually help here.':'.'))}
+  const ch=D.cats.find(c=>/channel|source/i.test(c));if(ch){const g=group(rows,r=>r[ch],{agg:'count'}).sort((a,b)=>b.v-a.v);out.push('Most '+(D.name.includes('HVAC')?'jobs':'bookings')+' come from <b>'+esc(g[0].k)+'</b> ('+Math.round(g[0].v/rows.length*100)+'%).')}
+  $('#insights').innerHTML=out.slice(0,6).map(x=>'<li><span>'+x+'</span></li>').join('');
+}
+const hr=h=>(h%12||12)+(h<12?' a.m.':' p.m.');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* ---------- question answering ---------- */
+function timeFrom(q){
+  const e=new Date(D.end);e.setHours(23,59,59,999);const s=new Date(e);s.setHours(0,0,0,0);
+  const mk=(a,b,label)=>({range:[a,b],label});
+  let m;
+  if(/\btoday\b/.test(q))return mk(s,e,'today');
+  if(/\byesterday\b/.test(q)){const a=new Date(s);a.setDate(a.getDate()-1);const b=new Date(a);b.setHours(23,59,59,999);return mk(a,b,'yesterday')}
+  if((m=q.match(/last (\d+) (day|week|month)s?/))){const n=+m[1]*(m[2]==='week'?7:m[2]==='month'?30:1);const a=new Date(s);a.setDate(a.getDate()-n+1);return mk(a,e,'the last '+m[1]+' '+m[2]+'s')}
+  if(/this week/.test(q)){const a=new Date(s);a.setDate(a.getDate()-((a.getDay()+6)%7));return mk(a,e,'this week')}
+  if(/last week/.test(q)){const a=new Date(s);a.setDate(a.getDate()-((a.getDay()+6)%7)-7);const b=new Date(a);b.setDate(b.getDate()+6);b.setHours(23,59,59,999);return mk(a,b,'last week')}
+  if(/this month/.test(q))return mk(new Date(e.getFullYear(),e.getMonth(),1),e,'this month');
+  if(/last month|previous month/.test(q)){const a=new Date(e.getFullYear(),e.getMonth()-1,1),b=new Date(e.getFullYear(),e.getMonth(),0,23,59,59);return mk(a,b,a.toLocaleDateString('en-CA',{month:'long'}))}
+  if(/this year|year to date|ytd/.test(q))return mk(new Date(e.getFullYear(),0,1),e,'this year');
+  if(/last year|past year|12 months/.test(q)){const a=new Date(s);a.setDate(a.getDate()-364);return mk(a,e,'the last 12 months')}
+  for(let i=0;i<12;i++){if(new RegExp('\\b'+MONTHS[i]+'\\b').test(q)){let y=e.getFullYear();if(i>e.getMonth())y--;return mk(new Date(y,i,1),new Date(y,i+1,0,23,59,59),MONTHS[i].replace(/^./,c=>c.toUpperCase()))}}
+  if(/all time|ever|overall|in total/.test(q))return mk(D.rows[0]._d,e,'all time');
+  return{range:rangeOf(S.period,D.end),label:periodName(S.period)};
+}
+const stem=w=>w.toLowerCase().replace(/(ies)$/,'y').replace(/(es|s)$/,'');
+function answer(qRaw){
+  const q=' '+qRaw.toLowerCase().replace(/[?!.,]/g,' ')+' ';
+  const t=timeFrom(q);
+  // measure
+  let m=null;
+  if(/how many|number of|count|\bvisits?\b|\bbookings?\b|appointments?|\bjobs?\b|patients?|clients?|customers?|no.?shows?|busiest|most popular/.test(q)&&!/revenue|money|sales|made|earn|income|\$/.test(q))m=mById('count');
+  const numHit=D.nums.find(c=>q.includes(stem(c)));
+  const isAvg=/average|avg|mean|per (visit|job|appointment|booking|sale)|typical/.test(q);
+  if(!m){const col=numHit||D.money[0]||D.nums[0];m=col?mById((isAvg?'avg:':'sum:')+col):mById('count')}
+  else if(isAvg&&(numHit||D.money[0]))m=mById('avg:'+(numHit||D.money[0]));
+  // filters: values mentioned
+  const filters=[];D.cats.forEach(c=>{const vals=[...new Set(D.rows.map(r=>r[c]))];vals.forEach(v=>{const lv=v.toLowerCase();if(lv.length>2&&(q.includes(' '+lv+' ')||q.includes(' '+stem(lv)+' ')||(lv.length>4&&q.includes(lv))))filters.push([c,v])})});
+  // group by
+  let by=null;
+  if(/\b(day of (the )?week|weekday|which day|busiest day|quietest day)\b/.test(q))by='_dow';
+  else if(/\b(hour|time of day|busiest time|peak time|what time)\b/.test(q))by='_hour';
+  else{by=D.cats.find(c=>{const s=stem(c);return q.includes(' '+s+' ')||q.includes(' '+s+'s ')||q.includes(' '+c.toLowerCase()+' ')})||null;
+    if(!by&&/\bwho\b/.test(q))by=D.cats.find(c=>/barber|practitioner|tech|staff|employee|rep|agent/i.test(c))||null}
+  const topQ=/\b(top|best|most|highest|biggest|busiest|leading|which|who|worst|least|lowest|quietest|slowest|fewest)\b/.test(q);
+  if(by&&!topQ&&filters.some(f=>f[0]===by))by=null;
+  const compare=/\b(vs|versus|compare|compared)\b/.test(q);
+  const trend=/trend|over time|per week|by week|weekly|by month|monthly|growing|growth/.test(q);
+  const low=/\b(worst|least|lowest|quietest|slowest|fewest)\b/.test(q);
+  const top=/\b(top|best|most|highest|biggest|busiest|leading|which|who)\b/.test(q)||low;
+  // compute
+  let rows=inRange(D.rows,t.range);
+  const groupFilters=compare?[]:filters.filter(([c])=>c!==by);
+  groupFilters.forEach(([c,v])=>{rows=rows.filter(r=>r[c]===v)});
+  const how=[['Measure',mname(m)],['Period',t.label]].concat(groupFilters.map(([c,v])=>[c,v]));
+  let big='',chartData=null;
+  if(compare&&filters.length>=2){
+    const [a,b]=filters;const va=val(rows.filter(r=>r[a[0]]===a[1]),m),vb=val(rows.filter(r=>r[b[0]]===b[1]),m);
+    const diff=pct(va,vb);big=esc(a[1])+': <b>'+fm(va,m)+'</b> vs '+esc(b[1])+': <b>'+fm(vb,m)+'</b>'+(diff==null?'':' ('+esc(a[1])+' is '+Math.abs(diff).toFixed(0)+'% '+(diff>=0?'higher':'lower')+')')+' in '+t.label+'.';
+    how.push(['Compared',a[1]+' vs '+b[1]]);chartData={type:'bar',labels:[a[1],b[1]],values:[va,vb]};
+  }else if(trend){
+    const s=series(rows,m,t.range);const first=s.values.slice(0,Math.max(1,Math.floor(s.values.length/4))),last=s.values.slice(-Math.max(1,Math.floor(s.values.length/4)));
+    const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;const ch=pct(avg(last),avg(first));
+    big='Over '+t.label+', '+mname(m)+' per '+s.grain+' went from about <b>'+fm(avg(first),m)+'</b> to <b>'+fm(avg(last),m)+'</b>'+(ch==null?'.':' ('+(ch>=0?'up ':'down ')+Math.abs(ch).toFixed(0)+'%).');
+    how.push(['Shown','per '+s.grain]);chartData={type:'line',labels:s.labels,values:s.values};
+  }else if(by){
+    const keyFn=by==='_dow'?(r=>DOW[r._d.getDay()]):by==='_hour'?(r=>r._d.getHours()):(r=>r[by]);
+    let g=group(rows,keyFn,m).sort((a,b)=>low?a.v-b.v:b.v-a.v);
+    if(by==='_hour')g=g.map(x=>({...x,k:hr(x.k)}));
+    const name=by==='_dow'?'day':by==='_hour'?'time of day':by.toLowerCase();
+    if(!g.length)big='There is no data for '+t.label+'.';
+    else if(top)big=(low?'The lowest ':'The top ')+name+' for '+mname(m)+' in '+t.label+' is <b>'+esc(g[0].k)+'</b> with '+fm(g[0].v,m)+(g[1]?', ahead of '+esc(g[1].k)+' ('+fm(g[1].v,m)+').':'.');
+    else big=mname(m).replace(/^./,c=>c.toUpperCase())+' by '+name+' in '+t.label+': '+g.slice(0,4).map(x=>esc(x.k)+' <b>'+fm(x.v,m)+'</b>').join(', ')+(g.length>4?' and more.':'.');
+    how.push(['Grouped by',name]);
+    const gg=by==='_dow'?[1,2,3,4,5,6,0].map(d=>g.find(x=>x.k===DOW[d])||{k:DOW[d],v:0}):g.slice(0,10);
+    chartData={type:'bar',labels:gg.map(x=>by==='_dow'?String(x.k).slice(0,3):x.k),values:gg.map(x=>x.v),horizontal:by!=='_dow'};
+  }else{
+    const v=val(rows,m);big=(groupFilters.length?groupFilters.map(f=>esc(f[1])).join(', ')+': ':'')+mname(m).replace(/^./,c=>c.toUpperCase())+' in '+t.label+' was <b>'+fm(v,m)+'</b>'+(m.agg==='count'?'':' across '+rows.length.toLocaleString('en-CA')+' records')+'.';
+  }
+  $('#answer').innerHTML='<p class="mono" style="margin:0;color:var(--soft)">Answer · “'+esc(qRaw)+'”</p><p class="big" style="margin:10px 0 0">'+big+'</p><div class="how">How I read it: '+how.map(([a,b])=>'<span>'+esc(a)+': '+esc(b)+'</span>').join('')+'</div>'+(chartData?'<div class="minichart"><canvas id="ansChart" role="img" aria-label="Answer chart"></canvas></div>':'');
+  if(chartData)chart('ansChart',chartData.type,chartData.labels,chartData.values,{horizontal:chartData.horizontal,highlight:chartData.type==='bar'&&!compare,fmt:v=>fm(v,m)});
+}
+
+/* ---------- setup ---------- */
+function fillSelect(sel,opts,v){sel.innerHTML=opts.map(([id,l])=>'<option value="'+esc(id)+'"'+(id===v?' selected':'')+'>'+esc(l)+'</option>').join('')}
+function load(d){
+  D=d;Object.values(charts).forEach(c=>c.destroy());
+  S.measure=(D.money[0]?'sum:'+D.money[0]:(D.nums[0]?'sum:'+D.nums[0]:'count'));S.dim=D.cats[0]||null;S.fcol='';S.fval='';
+  const spanDays=(D.end-D.rows[0]._d)/864e5;if(S.period&&spanDays<S.period/2)S.period=0;
+  document.querySelectorAll('#periods button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===S.period)));
+  fillSelect($('#measure'),measures().map(m=>[m.id,m.label]),S.measure);
+  fillSelect($('#dim'),D.cats.map(c=>[c,c]),S.dim);
+  fillSelect($('#filterCol'),[['','No filter']].concat(D.cats.map(c=>[c,c])),'');fillSelect($('#filterVal'),[['','–']],'');$('#filterVal').disabled=true;
+  $('#dsNote').textContent='Showing: '+D.name+' · '+D.rows.length.toLocaleString('en-CA')+' records from '+D.rows[0]._d.toLocaleDateString('en-CA')+' to '+D.end.toLocaleDateString('en-CA')+'.';
+  $('#chips').innerHTML=D.chips.map(c=>'<button type="button">'+esc(c)+'</button>').join('');
+  const cols=[D.dateCol,...D.cats,...D.nums];const prevRows=D.raw.slice(-8).reverse();
+  $('#preview').innerHTML='<thead><tr>'+cols.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+prevRows.map(r=>'<tr>'+cols.map(c=>'<td>'+esc(r[c]instanceof Date?dayKey(r[c]):r[c])+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  $('#rowCount').textContent='Latest 8 of '+D.rows.length.toLocaleString('en-CA')+' rows';
+  $('#answer').innerHTML='<p class="mono" style="margin:0;color:var(--soft)">Answer</p><p style="color:var(--soft);margin-top:10px">Ask a question or tap a suggestion.</p>';
+  render();
+}
+function loadSample(k){const raw=gen(k);load(profile(raw,SAMPLES[k].name,SAMPLES[k].chips))}
+document.querySelectorAll('[data-ds]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-ds]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));loadSample(b.dataset.ds)}));
+document.querySelectorAll('#periods button').forEach(b=>b.addEventListener('click',()=>{S.period=+b.dataset.p;document.querySelectorAll('#periods button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
+$('#measure').addEventListener('change',e=>{S.measure=e.target.value;render()});
+$('#dim').addEventListener('change',e=>{S.dim=e.target.value;render()});
+$('#filterCol').addEventListener('change',e=>{S.fcol=e.target.value;S.fval='';const vals=S.fcol?[...new Set(D.rows.map(r=>r[S.fcol]))].sort():[];fillSelect($('#filterVal'),S.fcol?[['','All']].concat(vals.map(v=>[v,v])):[['','–']],'');$('#filterVal').disabled=!S.fcol;render()});
+$('#filterVal').addEventListener('change',e=>{S.fval=e.target.value;render()});
+$('#chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('#q').value=e.target.textContent;answer(e.target.textContent)}});
+$('#askForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(v)answer(v)});
+$('#file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;$('#dsNote').textContent='Reading '+f.name+'…';
+  try{
+    let raw;
+    if(/\.xlsx?$/i.test(f.name)){
+      if(!window.XLSX)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('Could not load the Excel reader. Try saving your file as CSV.'));document.head.appendChild(s)});
+      const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});raw=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:true});
+      raw=raw.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v instanceof Date?v:(typeof v==='number'?v:String(v))])));
+    }else raw=parseCSV(await f.text());
+    if(raw.length<5)throw new Error('The file needs at least a few rows of data.');
+    const d=profile(raw.slice(0,50000),f.name+' (your file, read in your browser only)');
+    if(!d.rows.length)throw new Error('No rows with a readable date were found.');
+    document.querySelectorAll('[data-ds]').forEach(x=>x.setAttribute('aria-pressed','false'));load(d);
+  }catch(err){$('#dsNote').innerHTML='<span class="err">'+esc(err.message)+'</span> Tip: one row per sale, booking or job, with a date column and an amount column works best.'}
+  e.target.value='';
+});
+loadSample('barber');
+})();
+</script>
+</body>
+</html>
