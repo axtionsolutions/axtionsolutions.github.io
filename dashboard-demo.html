@@ -286,7 +286,7 @@ function series(rows,m,range){
   return{grain,labels:[...g.keys()].map(lbl),values:[...g.values()].map(rs=>val(rs,m))};
 }
 function render(){
-  const m=mById(S.measure);const range=rangeOf(S.period,D.end);const rows=inRange(base(),range);const prev=inRange(base(),prevRange(range));
+  const m=mById(S.measure);const range=rangeOf(S.period,D.end);const rows=inRange(base(),range);const pr=prevRange(range);const prev=pr[0]>=D.rows[0]._d?inRange(base(),pr):[];
   // KPIs
   const count=mById('count');const total=val(rows,m),ptotal=val(prev,m);
   const money=D.money[0];const aov=money?val(rows,{agg:'avg',col:money}):null;
