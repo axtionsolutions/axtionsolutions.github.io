@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live demo: DataLens analytics · Axtion AI Automation and Business Solutions</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='16' width='6' height='12' rx='2' fill='%23257de0'/><rect x='13' y='9' width='6' height='19' rx='2' fill='%23257de0'/><rect x='22' y='4' width='6' height='24' rx='2' fill='%23f47230'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="web.css">
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () { var t = localStorage.getItem("dl-theme"); if (t) document.documentElement.dataset.theme = t; })();
+  </script>
+</head>
+<body class="has-bar">
+<header class="site-bar"><div class="site-bar-in">
+<a class="brand-link" href="../index.html" aria-label="Axtion home"><svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 25 L14 5 L24 25" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 17 H23" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="5" r="3.2" fill="#fff"/><circle cx="25.6" cy="17" r="2" fill="#B9D38A"/></svg>Axtion <small>Live demo · DataLens analytics</small></a>
+<nav aria-label="Demo navigation"><a href="../demos.html">← All live demos</a><a class="solid" href="https://calendly.com/info-axtionsolutions/30min" target="_blank" rel="noopener">Book a consultation ↗</a></nav>
+</div></header>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="6" height="12" rx="2" fill="var(--series-1)"/><rect x="13" y="9" width="6" height="19" rx="2" fill="var(--series-1)"/><rect x="22" y="4" width="6" height="24" rx="2" fill="var(--series-2)"/></svg>
+      <span>DataLens</span>
+    </div>
+
+    <label class="upload-btn" id="uploadBtn">
+      <input type="file" id="fileInput" multiple hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+      Add files
+    </label>
+
+    <div class="side-label">Datasets <span id="dsCount" class="muted"></span></div>
+    <input type="search" id="dsSearch" class="ds-search" placeholder="Find a dataset…" aria-label="Find a dataset">
+    <ul class="ds-list" id="dsList"></ul>
+
+    <div class="side-foot">
+      <button class="ghost" id="themeBtn" title="Switch light / dark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span>Theme</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <!-- Empty / welcome state -->
+    <section id="welcome" class="welcome hidden">
+      <div class="drop-zone" id="dropZone">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+        <h1>Drop your company's data here</h1>
+        <p>CSV, Excel (every sheet), JSON, JSON Lines, TSV, XML or HTML tables. DataLens detects the column types and builds a dashboard for you.</p>
+        <p class="muted small browser-note">Everything runs in your browser: files are never uploaded, and stay saved in this browser until you delete them.</p>
+        <div class="row gap">
+          <label class="btn primary"><input type="file" id="fileInput2" multiple hidden>Choose files</label>
+          <button class="btn" id="sampleBtn">Try the demo businesses</button>
+        </div>
+        <p class="muted small" id="formats"></p>
+      </div>
+    </section>
+
+    <!-- Dataset view -->
+    <section id="view" class="hidden">
+      <header class="topbar">
+        <div class="title-wrap">
+          <h1 id="dsName" contenteditable="true" spellcheck="false" title="Click to rename"></h1>
+          <div class="muted small" id="dsMeta"></div>
+        </div>
+        <div class="row gap">
+          <div class="menu-wrap">
+            <button class="btn" id="exportBtn" aria-haspopup="true">Export ▾</button>
+            <div class="menu hidden" id="exportMenu">
+              <button data-fmt="csv">Filtered data as CSV</button>
+              <button data-fmt="xlsx">Filtered data as Excel</button>
+              <button data-fmt="print">Print / save dashboard as PDF</button>
+            </div>
+          </div>
+          <button class="btn danger-ghost" id="deleteBtn">Delete</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="dashboard" class="active">Dashboard</button>
+        <button role="tab" data-tab="builder">Chart builder</button>
+        <button role="tab" data-tab="data">Data</button>
+        <button role="tab" data-tab="columns">Columns</button>
+      </nav>
+
+      <div class="filterbar" id="filterbar">
+        <span class="muted small">Filters</span>
+        <div id="chips" class="chips"></div>
+        <div class="menu-wrap">
+          <button class="chip add" id="addFilterBtn">+ Add filter</button>
+          <div class="menu filter-pop hidden" id="filterPop"></div>
+        </div>
+      </div>
+
+      <div id="tab-dashboard" class="tab">
+        <div class="kpis" id="kpis"></div>
+        <div class="insights card" id="insights"></div>
+        <div class="grid" id="charts"></div>
+        <div id="pinnedWrap" class="hidden">
+          <h2 class="section-h">Your charts</h2>
+          <div class="grid" id="pinned"></div>
+        </div>
+        <div id="corrWrap" class="card hidden">
+          <div class="card-h"><div><h3>Correlation between numeric columns</h3><div class="muted small">−1 moves opposite · 0 unrelated · +1 moves together</div></div></div>
+          <div id="corr" class="corr"></div>
+        </div>
+      </div>
+
+      <div id="tab-builder" class="tab hidden">
+        <div class="builder">
+          <div class="card controls" id="controls">
+            <label>Chart type
+              <div class="seg" id="typeSeg">
+                <button data-type="bar" class="active">Bar</button>
+                <button data-type="hbar">Rows</button>
+                <button data-type="line">Line</button>
+                <button data-type="area">Area</button>
+                <button data-type="doughnut">Donut</button>
+                <button data-type="scatter">Scatter</button>
+                <button data-type="histogram">Histogram</button>
+              </div>
+            </label>
+            <label><span id="xLabel">X axis / categories</span><select id="bX"></select></label>
+            <label id="yWrap">Value<select id="bY"></select></label>
+            <label id="aggWrap">Aggregation
+              <select id="bAgg">
+                <option value="sum">Sum</option><option value="mean">Average</option><option value="median">Median</option>
+                <option value="count">Count rows</option><option value="nunique">Count distinct</option>
+                <option value="min">Minimum</option><option value="max">Maximum</option>
+              </select>
+            </label>
+            <label id="groupWrap">Split by (series)<select id="bGroup"></select></label>
+            <label id="grainWrap" class="hidden">Time grain
+              <select id="bGrain"><option value="auto">Auto</option><option>day</option><option>week</option><option>month</option><option>quarter</option><option>year</option></select>
+            </label>
+            <label id="limitWrap">Show top<select id="bLimit"><option>5</option><option>10</option><option selected>12</option><option>20</option><option>50</option></select></label>
+            <label class="check" id="stackWrap"><input type="checkbox" id="bStack"> Stack series</label>
+            <label>Title<input id="bTitle" placeholder="Auto"></label>
+            <button class="btn primary" id="pinBtn">Pin to dashboard</button>
+          </div>
+          <div class="card preview">
+            <div class="card-h"><div><h3 id="bPreviewTitle">Preview</h3><div class="muted small" id="bPreviewSub"></div></div>
+              <div class="row gap"><button class="icon-btn" id="bTableBtn" title="Show as table">Table</button><button class="icon-btn" id="bPngBtn" title="Download PNG">PNG</button></div></div>
+            <div class="chart-box tall"><canvas id="bCanvas"></canvas></div>
+            <div id="bTable" class="hidden table-view"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-data" class="tab hidden">
+        <div class="card">
+          <div class="row gap between table-tools">
+            <input type="search" id="rowSearch" placeholder="Search all columns…" aria-label="Search rows">
+            <div class="muted small" id="rowInfo"></div>
+          </div>
+          <div class="table-scroll"><table class="data" id="dataTable"></table></div>
+          <div class="row gap between pager">
+            <select id="pageSize" aria-label="Rows per page"><option>25</option><option selected>50</option><option>100</option><option>250</option></select>
+            <div class="row gap"><button class="btn" id="prevPage">‹ Prev</button><span id="pageInfo" class="small"></span><button class="btn" id="nextPage">Next ›</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-columns" class="tab hidden">
+        <div class="kpis" id="profileSummary"></div>
+        <div class="col-grid" id="colGrid"></div>
+      </div>
+    </section>
+
+    <div class="overlay hidden" id="dragOverlay"><div>Drop files to upload</div></div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+  </main>
+</div>
+<script src="vendor/chart.umd.min.js"></script>
+<script>window.DATALENS_SHEETJS_URL = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";</script>
+<script src="engine.js"></script>
+<script src="samples.js"></script>
+<script>window.DATALENS_AUTOLOAD_SAMPLES = true;</script>
+<script src="app.js"></script>
+</body>
+</html>

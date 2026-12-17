@@ -1,0 +1,19 @@
+/* Browser edition: optional site bar above the app */
+body.has-bar { display: flex; flex-direction: column; height: 100vh; }
+body.has-bar .app { flex: 1; height: auto; min-height: 0; }
+.site-bar { background: #111111; color: #fff; flex: none; }
+.site-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 20px; }
+.site-bar .brand-link { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -0.5px; }
+.site-bar .brand-link small { font-weight: 500; font-size: 12.5px; color: rgba(255,255,255,.65); letter-spacing: 0; }
+.site-bar nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.site-bar nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,.3); }
+.site-bar nav a.solid { background: #DFE9CC; color: #111; border-color: #DFE9CC; }
+.site-bar nav a:hover { filter: brightness(1.1); }
+.browser-note { margin-top: 4px; }
+@media (max-width: 900px) {
+  body.has-bar { height: auto; display: block; }
+  .site-bar-in { padding: 8px 12px; }
+  .site-bar .brand-link small { display: none; }
+  .site-bar nav a { min-height: 32px; padding: 0 11px; font-size: 12.5px; }
+}
+@media print { .site-bar { display: none; } }
