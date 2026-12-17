@@ -169,7 +169,12 @@ header nav a:hover::after,.ax-glassnav nav a:hover::after{transform:scaleX(1)}
 </div>
 <div style="flex: 1 1 520px; min-width: 0; border-radius: 24px; overflow: hidden; border: 1px solid #DCDCD5; box-shadow: 0 30px 80px rgba(17,17,17,0.12); background: #FFFFFF">
 <div style="display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: #F3F3EE; border-bottom: 1px solid #E4E4DD"><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #E2B4A8"></span><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #E6D49C"></span><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B9D38A"></span><span style="margin-left: 10px; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 12px; color: #6B6B6B">Axtion Demo Barbershop · website chat</span></div>
-<iframe title="Demo chatbot: Max, booking assistant for Axtion Demo Barbershop" src="https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl=https://axtionsolutions.github.io/demo-chat.json" loading="lazy" style="display: block; width: 100%; height: 620px; border: 0"></iframe>
+<div id="chat-slot" data-chat-src="https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl=https://axtionsolutions.github.io/demo-chat.json" style="height: 620px; background: #111111; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px; text-align: center">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #B9D38A; color: #111111; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center">M</span>
+<p style="margin: 0; font-size: 24px; font-weight: 700">Max · Axtion Demo Barbershop</p>
+<p style="margin: 0; max-width: 340px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.7)">Ask about prices, hours or barbers, or book a cut. Replies in seconds.</p>
+<button type="button" data-start-chat style="min-height: 52px; border: 0; border-radius: 999px; background: #DFE9CC; color: #111111; padding: 0 28px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Start the demo chat</button>
+</div>
 </div>
 </div>
 </section>
@@ -223,6 +228,14 @@ header nav a:hover::after,.ax-glassnav nav a:hover::after{transform:scaleX(1)}
 </template>
 <script src="axtion.js"></script>
 <script src="fx.js" defer></script>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-start-chat]');if(!b)return;
+  var slot=document.getElementById('chat-slot');if(!slot)return;
+  var f=document.createElement('iframe');f.title='Demo chatbot: Max, booking assistant for Axtion Demo Barbershop';f.src=slot.getAttribute('data-chat-src');
+  f.style.cssText='display:block;width:100%;height:620px;border:0';slot.replaceWith(f);
+});
+</script>
 <script>
 class Component extends DCLogic {
   renderVals() {

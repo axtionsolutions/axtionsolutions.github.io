@@ -175,12 +175,11 @@
 
 /* Jump to #section links after the page has rendered (the page is drawn by script, so the browser's own jump misses) */
 (function () {
-  var ALIAS = { analytics: 'datalens' };
+  var ALIAS = { analytics: 'datalens', datalens: 'analytics' };
   function go() {
     var h = decodeURIComponent((location.hash || '').slice(1));
     if (!h) return;
-    h = ALIAS[h] || h;
-    var el = document.getElementById(h);
+    var el = document.getElementById(h) || (ALIAS[h] && document.getElementById(ALIAS[h]));
     if (!el) return false;
     var y = el.getBoundingClientRect().top + window.pageYOffset - 96;
     window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
