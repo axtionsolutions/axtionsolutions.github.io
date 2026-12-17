@@ -172,3 +172,25 @@
   setTimeout(init, 60);
   document.addEventListener('click', function () { setTimeout(function () { markCards(); markCounts(); }, 50); });
 })();
+
+/* Jump to #section links after the page has rendered (the page is drawn by script, so the browser's own jump misses) */
+(function () {
+  var ALIAS = { analytics: 'datalens' };
+  function go() {
+    var h = decodeURIComponent((location.hash || '').slice(1));
+    if (!h) return;
+    h = ALIAS[h] || h;
+    var el = document.getElementById(h);
+    if (!el) return false;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 96;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+    return true;
+  }
+  function settle() {
+    if (!location.hash) return;
+    var n = 0;
+    (function tick() { go(); if (++n < 8) setTimeout(tick, 150 * n); })();
+  }
+  if (document.readyState === 'complete') settle(); else window.addEventListener('load', settle);
+  window.addEventListener('hashchange', go);
+})();
